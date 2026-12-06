@@ -1,33 +1,28 @@
 # APLE-Trainer · BTF Traisen
 
-Lern-Website für die Mitglieder der **Betriebsfeuerwehr Traisen** (BTF Traisen, verbunden mit voestalpine und +GF+ Georg Fischer).
-Man übt damit, wo im **TLF 3000/200** welches Gerät liegt.
-Website der Feuerwehr: https://www.betriebsfeuerwehr-traisen.at/
+Lern-Website für die **Ausbildungsprüfung Löscheinsatz (APLE, NÖ)**. Startseite mit Auswahl der Feuerwehr + Zugangscode, danach sieht man nur den Trainer und die Downloads der eigenen Feuerwehr.
+Online über **GitHub Pages**: https://l33tjt1337.github.io/aple-trainer/
 
 ## Für Claude
-- Mit dem Nutzer **auf Deutsch** sprechen, einfach erklären. Er ist kein Programmierer und lernt gerade.
-- Die Seite wird hauptsächlich **am Handy** benutzt, also jede Änderung auch bei schmaler Breite prüfen (`@media (max-width: 560px)`).
-- Alles bleibt in **einer Datei** (`index.html`), nur die Logos liegen extra in `logos/`. Kein Build-Tool, keine Frameworks.
-- Den localStorage-Schlüssel `aple_tlf_stats_v1` nicht ändern, sonst verlieren alle ihren Lernstand.
-- Änderungen gehen online, indem der Nutzer `index.html` auf GitHub hochlädt (GitHub Pages). Git ist nicht installiert, hochgeladen wird über den Browser.
+- Mit dem Nutzer **auf Deutsch** sprechen, einfach erklären. Er ist kein Programmierer.
+- Hauptsächlich **am Handy** benutzt, jede Änderung auch bei schmaler Breite prüfen (`@media (max-width: 560px)`).
+- Kein Build-Tool, keine Frameworks. Jede Seite ist eine eigene `index.html`.
+- Der Zugangscode ist nur eine **Hürde, kein Schutz** (GitHub Pages ist öffentlich, alle Dateien sind per direktem Link erreichbar).
 
-## Dateien
-| Datei | Inhalt |
+## Aufbau
+| Pfad | Inhalt |
 |---|---|
-| `index.html` | Die ganze App: CSS oben, HTML in der Mitte, JavaScript unten |
-| `logos/btf-traisen.png` | Feuerwehr-Logo (rund), von der BTF-Website |
-| `logos/voestalpine.svg` | voestalpine-Logo, von Wikimedia Commons |
-| `logos/gf.svg` | +GF+-Logo, von Wikimedia Commons (viewBox wurde von Hand korrigiert) |
+| `index.html` | Startseite: Feuerwehr wählen, Code, dann Trainer-Link + Downloads. Feuerwehren in `FEUERWEHREN` (Abschnitt 1 im Script). |
+| `fw/traisen/index.html` | Trainer TLFA 3000 AT2 (BTF Traisen), Daten in `const DATA` und `PHOTOS`, Fotos in `fw/traisen/img/`. Leitet zur Startseite, wenn nicht als `traisen` angemeldet. |
+| `fw/feuerwehr2/` | Platzhalter für die zweite Feuerwehr |
+| `downloads/<feuerwehr>/` | PDFs zum Herunterladen |
+| `logos/` | voestalpine.svg, gf.svg, btf-traisen.png |
 
-## Aufbau von index.html
-- **CSS**: nummerierte Abschnitte 1–9. Die Farben stehen als Variablen in `:root` (`--bg`, `--card`, `--card-2`, `--soft`, `--red` …). Der Hintergrund wurde absichtlich dunkler gemacht, weil Weiß den Nutzer gestört hat.
-- **Kopfbereich**: drei Spalten. Links voestalpine, in der Mitte das Feuerwehr-Logo mit „BTF TRAISEN“ groß, rechts +GF+.
-- **JavaScript**: nummerierte Abschnitte 1–16 (Einstellungen, Beladeliste, Geräteräume, Statistik, Fahrzeug, Navigation und je ein Abschnitt pro Ansicht).
-- **Ansichten**: Start, Zuordnen (Drag & Drop aufs Fahrzeug), Quiz, Lernen, Beladeliste.
-- **Beladeliste**: `DEFAULT_LIST`, eine Zeile pro Gerät im Format `Gerät;Geräteraum;Fach;Hinweis`. Räume: G1–G6, MR, DACH, HECK. Fahrerseite G1/G3/G5, Beifahrerseite G2/G4/G6.
-- Geräte, die man falsch beantwortet, kommen öfter dran (`weightOf`).
+## Neue Feuerwehr
+1. In `index.html` einen Eintrag in `FEUERWEHREN` anlegen (`id`, `name`, `fahrzeug`, `code`, `trainer`, `downloads`).
+2. `code` = SHA-256 vom Zugangscode in GROSSBUCHSTABEN.
+3. Trainer nach `fw/<id>/` kopieren, Gate-Zeile oben auf `<id>` ändern, `DATA`/`PHOTOS`/Fotos ersetzen.
 
-## Offene Punkte
-- [ ] Die Beladeliste ist noch eine **Beispielliste**, nicht die echte vom TLF. Sobald der Nutzer die echte Liste hat, `DEFAULT_LIST` und `CONFIG.listStand` ersetzen.
-- [ ] Klären, ob die Firmenlogos und die echte Liste öffentlich online sein dürfen (Kommando fragen).
-- [ ] Der Nutzer will die Logos im Kopfbereich noch etwas verschieben.
+## Wichtig
+- localStorage: `btf_feuerwehr` (Anmeldung), `aple_tlfa_stats_v2` (Lernstand Traisen) – nicht umbenennen.
+- Offen: mit dem Kommando klären, ob Firmenlogos, Fotos und PDFs öffentlich online dürfen.
