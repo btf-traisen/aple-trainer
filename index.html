@@ -3,75 +3,139 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BTF Traisen · APLE-Trainer</title>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<title>APLE-Trainer · BTF Traisen</title>
+<meta name="description" content="Lernplattform zur Ausbildungsprüfung Löscheinsatz (APLE) für die Betriebsfeuerwehr +GF+ u voestalpine Traisen.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#15171a">
+<link rel="icon" href="logos/btf-traisen.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
 <style>
 /* ==========================================================
-   1. Farben und Grundlagen
+   1. Schriften (lokal, keine Google-Verbindung)
+   ========================================================== */
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(fonts/barlow-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Barlow;font-weight:700;font-display:swap;src:url(fonts/barlow-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format('woff2')}
+
+/* ==========================================================
+   2. Farben und Grundlagen
    ========================================================== */
 :root{
-  --red:#c8102e; --red-d:#9b0c23; --ink:#1c1e22; --muted:#6b6f76; --line:#dcdcd6;
-  --bg:#f3f2ee; --card:#fff; --ok:#1f8a4c; --bad:#b3261e; --bad-bg:#fbe7e5;
+  --red:#c8102e; --red-d:#a00d25; --red-soft:#fdecee; --ink:#15171a; --muted:#6a6e75; --line:#e4e2dc;
+  --bg:#efeee9; --card:#fff; --ok:#1f8a4c; --bad:#b3261e; --bad-bg:#fcebe9; --hl:#ffc627;
+  --sh:0 1px 2px rgba(21,23,26,.06),0 6px 22px rgba(21,23,26,.07);
+  --r:16px;
 }
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Barlow,system-ui,sans-serif;font-size:16px;line-height:1.4}
-button,input,select{font:inherit}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Barlow,system-ui,sans-serif;font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
 a{color:inherit}
+:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.cond{font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.3px}
 
 /* ==========================================================
-   2. Kopfbereich: voestalpine | BTF Traisen | +GF+
+   3. Kopfbereich: voestalpine | BTF Traisen | +GF+
    ========================================================== */
-.site-header{background:var(--ink);color:#fff;padding:14px 16px}
-.header-inner{max-width:980px;margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px}
-.partner{background:#fff;border-radius:10px;padding:7px 12px;display:flex;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,.3)}
-.partner img{display:block;height:30px;width:auto}
-.partner-left{justify-self:start}.partner-right{justify-self:end}
-.brand{display:flex;align-items:center;gap:14px}
-.brand img{width:72px;height:72px;border-radius:50%;background:#fff;object-fit:contain;padding:2px;box-shadow:0 0 0 3px rgba(255,255,255,.15)}
-.brand-title{font-family:'Barlow Condensed',sans-serif;font-size:2.6rem;line-height:1;margin:0;text-transform:uppercase;letter-spacing:.5px}
-.brand-sub{font-size:.85rem;color:#b9bcc2}
+.site-header{background:radial-gradient(120% 140% at 50% 0%,#2a2e34 0%,#15171a 60%);color:#fff;padding:18px 16px 20px;border-bottom:4px solid var(--red)}
+.header-inner{max-width:980px;margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr;grid-template-areas:"va brand gf";align-items:center;gap:14px}
+.partner{background:#fff;border-radius:10px;padding:8px 13px;display:flex;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.partner img{display:block;height:28px;width:auto}
+.partner-left{grid-area:va;justify-self:start}.partner-right{grid-area:gf;justify-self:end}
+.brand{grid-area:brand;display:flex;align-items:center;gap:16px}
+.brand img{width:78px;height:78px;border-radius:50%;background:#fff;object-fit:contain;padding:2px;box-shadow:0 0 0 4px rgba(255,255,255,.1),0 6px 18px rgba(0,0,0,.4)}
+.brand-title{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:2.7rem;line-height:.95;margin:0;text-transform:uppercase;letter-spacing:1px}
+.brand-sub{font-size:.86rem;color:#b3b7bd;margin-top:4px;letter-spacing:.2px}
 
 /* ==========================================================
-   3. Inhalt
+   4. Inhalt
    ========================================================== */
-main{max-width:980px;margin:0 auto;padding:18px 16px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:14px}
-h2{font-family:'Barlow Condensed',sans-serif;font-size:1.5rem;margin:0 0 10px}
+main{max-width:980px;margin:0 auto;padding:20px 16px 8px}
+.panel{background:var(--card);border-radius:var(--r);padding:20px;margin-bottom:16px;box-shadow:var(--sh)}
+h2{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.6rem;margin:0 0 6px;letter-spacing:.2px}
+.eyebrow{font-size:.74rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--red);margin:0 0 4px}
 .muted{color:var(--muted)} .small{font-size:.875rem}
-.fw-list{display:grid;gap:10px;margin:10px 0 14px}
-.fw{display:flex;align-items:center;gap:12px;text-align:left;width:100%;background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
-.fw.on{border-color:var(--red);background:#fff5f6}
-.fw b{display:block;font-size:1.08rem}
-.fw .dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);flex:none}
+.two{display:grid;grid-template-columns:1.05fr 1fr;gap:16px;align-items:start}
+
+/* Anmeldung */
+.intro h2{font-size:2.1rem;line-height:1.05;margin-bottom:8px}
+.feat{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:12px}
+.feat li{display:flex;gap:12px;align-items:flex-start}
+.feat .ic{flex:none;width:40px;height:40px;border-radius:11px;background:var(--red-soft);color:var(--red);display:grid;place-items:center}
+.feat .ic svg{width:21px;height:21px}
+.feat b{display:block}
+.fw-list{display:grid;gap:10px;margin:12px 0 16px}
+.fw{display:flex;align-items:center;gap:12px;text-align:left;width:100%;background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;transition:border-color .12s,background .12s}
+.fw:hover{border-color:#c9c6bf}
+.fw.on{border-color:var(--red);background:#fff7f8}
+.fw b{display:block;font-size:1.04rem;line-height:1.25}
+.fw .dot{width:20px;height:20px;border-radius:50%;border:2px solid #c9c6bf;flex:none;transition:border .12s}
 .fw.on .dot{border:6px solid var(--red)}
-label{display:block;font-weight:600;margin-bottom:4px}
-input[type=password],input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;font-size:1.1rem}
-.btn{display:inline-block;background:var(--red);color:#fff;border:0;border-radius:8px;padding:12px 18px;font-weight:700;text-decoration:none;cursor:pointer}
+label{display:block;font-weight:700;margin-bottom:6px}
+.pin{width:100%;padding:13px 14px;border:2px solid var(--line);border-radius:12px;font-size:1.5rem;letter-spacing:.5em;text-align:center;background:#f8f7f4;font-family:'Barlow Condensed',sans-serif;font-weight:700}
+.pin:focus{outline:0;border-color:var(--ink);background:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--red);color:#fff;border:0;border-radius:12px;padding:13px 20px;font-weight:700;text-decoration:none;cursor:pointer;box-shadow:0 3px 10px rgba(200,16,46,.3);letter-spacing:.2px}
 .btn:hover{background:var(--red-d)}
-.btn.sec{background:#fff;color:var(--ink);border:1px solid var(--line)}
-.err{background:var(--bad-bg);color:var(--bad);border-radius:8px;padding:8px 12px;margin-top:10px;display:none}
-.big{display:block;background:var(--red);color:#fff;border-radius:12px;padding:18px;text-decoration:none;margin-bottom:12px}
-.big b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:1.6rem}
-.dl{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:10px;padding:12px;text-decoration:none;margin-bottom:8px;background:#fff}
-.dl:hover{border-color:var(--red)}
-.dl .ic{width:40px;height:48px;border-radius:4px;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.75rem;flex:none}
-.dl b{display:block}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-.site-footer{max-width:980px;margin:0 auto;padding:6px 16px 24px;color:var(--muted);font-size:.8rem}
+.btn.full{width:100%;margin-top:14px;font-size:1.05rem}
+.btn.sec{background:rgba(255,255,255,.14);color:#fff;box-shadow:none;border:1px solid rgba(255,255,255,.3);padding:8px 14px;font-weight:600;border-radius:999px;font-size:.9rem}
+.btn.sec:hover{background:rgba(255,255,255,.24)}
+.err{background:var(--bad-bg);color:var(--bad);border-radius:10px;padding:9px 12px;margin-top:10px;display:none;font-weight:600}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* Seite der Feuerwehr */
+.hero{position:relative;border-radius:var(--r);overflow:hidden;background:#2a2d32 center/cover no-repeat;min-height:240px;display:flex;align-items:flex-end;color:#fff;box-shadow:var(--sh);margin-bottom:16px}
+.hero::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 20%,rgba(0,0,0,.8) 100%)}
+.hero .in{position:relative;padding:20px;width:100%;display:flex;gap:12px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+.hero h2{font-size:2rem;line-height:1.05;margin:0;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+.hero .chip{display:inline-block;background:var(--red);border-radius:999px;padding:3px 10px;font-size:.74rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+.hero .veh{color:#e1e3e6;font-weight:500}
+.cta{display:flex;align-items:center;gap:16px;background:linear-gradient(135deg,var(--red),#a30c25);color:#fff;border-radius:var(--r);padding:20px;text-decoration:none;box-shadow:0 8px 24px rgba(200,16,46,.3);margin-bottom:16px;transition:transform .12s}
+.cta:hover{transform:translateY(-2px)}
+.cta .ic{flex:none;width:54px;height:54px;border-radius:14px;background:rgba(255,255,255,.16);display:grid;place-items:center}
+.cta .ic svg{width:28px;height:28px}
+.cta b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:1.7rem;line-height:1.05;letter-spacing:.3px}
+.cta .go{margin-left:auto;flex:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.stats div{background:#f6f5f1;border-radius:12px;padding:12px}
+.stats b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:2rem;line-height:1}
+.meter{height:8px;border-radius:5px;background:#ecebe6;overflow:hidden;margin-top:12px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--red),#e8475f)}
+.dl{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:12px;padding:14px;text-decoration:none;margin-top:10px;background:#fff;transition:border-color .12s,box-shadow .12s}
+.dl:hover{border-color:var(--red);box-shadow:0 4px 14px rgba(200,16,46,.1)}
+.dl .doc{flex:none;width:42px;height:52px;border-radius:6px;background:var(--red);color:#fff;display:grid;place-items:end center;padding-bottom:6px;font-weight:700;font-size:.7rem;letter-spacing:.5px;position:relative;clip-path:polygon(0 0,72% 0,100% 22%,100% 100%,0 100%)}
+.dl .doc::after{content:'';position:absolute;top:0;right:0;width:28%;height:22%;background:#8f0a20}
+.dl b{display:block;line-height:1.25}
+.dl .meta{font-size:.78rem;color:var(--muted);margin-top:3px}
+.dl .get{margin-left:auto;flex:none;width:38px;height:38px;border-radius:50%;background:var(--red-soft);color:var(--red);display:grid;place-items:center}
+.dl .get svg{width:18px;height:18px}
+.tips{margin:8px 0 0;padding-left:18px}
+.tips li{margin:5px 0}
+.site-footer{max-width:980px;margin:0 auto;padding:8px 16px 30px;color:var(--muted);font-size:.8rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 
 /* ==========================================================
-   4. Handy
+   5. Handy
    ========================================================== */
+@media (max-width:760px){ .two{grid-template-columns:1fr} }
 @media (max-width:560px){
-  .header-inner{gap:8px}
-  .partner{padding:5px 7px;border-radius:8px}
-  .partner img{height:16px}
-  .brand{flex-direction:column;gap:4px;text-align:center}
-  .brand img{width:54px;height:54px}
-  .brand-title{font-size:1.7rem}
-  .brand-sub{font-size:.75rem}
-  main{padding:12px 10px}
-  .panel{padding:14px}
+  .site-header{padding:12px 12px 18px}
+  .header-inner{grid-template-columns:1fr 1fr;grid-template-areas:"va gf" "brand brand";gap:12px}
+  .partner{padding:5px 9px;border-radius:8px}
+  .partner img{height:18px}
+  .brand{justify-content:center;gap:12px}
+  .brand img{width:58px;height:58px}
+  .brand-title{font-size:2.1rem}
+  .brand-sub{font-size:.78rem}
+  main{padding:14px 10px 6px}
+  .panel{padding:16px;border-radius:14px}
+  .intro h2{font-size:1.75rem}
+  .hero{min-height:200px}
+  .hero h2{font-size:1.55rem}
+  .cta b{font-size:1.45rem}
+  .stats b{font-size:1.6rem}
 }
 </style>
 </head>
@@ -80,8 +144,8 @@ input[type=password],input[type=text]{width:100%;padding:12px;border:1px solid v
   <div class="header-inner">
     <div class="partner partner-left"><img src="logos/voestalpine.svg" alt="voestalpine"></div>
     <div class="brand">
-      <img src="logos/btf-traisen.png" alt="">
-      <div><h1 class="brand-title">BTF Traisen</h1><div class="brand-sub">APLE-Trainer · Ausbildungsprüfung Löscheinsatz</div></div>
+      <img src="logos/btf-traisen.png" alt="Logo Betriebsfeuerwehr Traisen">
+      <div><h1 class="brand-title">BTF Traisen</h1><div class="brand-sub">Betriebsfeuerwehr +GF+ u voestalpine</div></div>
     </div>
     <div class="partner partner-right"><img src="logos/gf.svg" alt="+GF+"></div>
   </div>
@@ -89,33 +153,44 @@ input[type=password],input[type=text]{width:100%;padding:12px;border:1px solid v
 
 <main id="app"></main>
 
-<footer class="site-footer">Lernhilfe für die Ausbildungsprüfung Löscheinsatz (NÖ). Kein offizielles Dokument – maßgeblich sind die Bestimmungen des NÖ LFV und der Beladeplan am Fahrzeug.</footer>
+<footer class="site-footer">
+  <span>Lernhilfe zur Ausbildungsprüfung Löscheinsatz (NÖ). Kein offizielles Dokument – maßgeblich sind die Bestimmungen des NÖ LFV und der Beladeplan am Fahrzeug.</span>
+  <span>Stand 07.12.2026</span>
+</footer>
 
 <script>
 /* ==========================================================
    1. Feuerwehren
    Neue Feuerwehr: einen Eintrag kopieren und anpassen.
-   code = SHA-256 des Zugangscodes (in GROSSBUCHSTABEN).
+   code = SHA-256 des Zugangscodes (Buchstaben in GROSSBUCHSTABEN).
    Achtung: Das ist nur eine Hürde, kein echter Schutz.
    ========================================================== */
 const FEUERWEHREN = [
   {
     id: 'traisen',
     name: 'Betriebsfeuerwehr +GF+ u voestalpine Traisen',
+    kurz: 'BTF Traisen',
     fahrzeug: 'TLFA 3000/200 · MAN LE 14.280 · Rosenbauer AT2',
-    code: '587445cf2e2b4802291257cfe19561c369ec62701ee843ebb7f73af8bbefc6d0',
+    code: 'cdc8d01a6ab341278ee6ff93d8c004b649197d74da145b63c10f93d442553239',
+    bild: 'fw/traisen/hero.jpg',
     trainer: 'fw/traisen/',
+    statsKey: 'aple_tlfa_stats_v2',
+    geraete: 82,
     downloads: [
-      { titel: 'Gerätekunde-Lernhilfe TLFA 3000', info: 'Alle Geräte der Prüfungskarten mit Lage im Fahrzeug und beschrifteten Fotos', datei: 'downloads/traisen/TLFA_Geraetekunde_Lernhilfe.pdf' },
-      { titel: 'Anleitung Atemschutztruppführer', info: 'Schritt für Schritt mit Knoten, Aufziehen mittels Leine und Seitenangaben zu den Bestimmungen', datei: 'downloads/traisen/APLE_Atemschutztruppfuehrer_Anleitung.pdf' }
+      { titel: 'Gerätekunde-Lernhilfe TLFA 3000', info: 'Alle Geräte der Prüfungskarten: wo sie liegen, wozu man sie braucht, beschriftete Fotos', meta: 'PDF · 16 Seiten · 3 MB', datei: 'downloads/traisen/TLFA_Geraetekunde_Lernhilfe.pdf' },
+      { titel: 'Anleitung Atemschutztruppführer', info: 'Ablauf Schritt für Schritt, Kommandos, Knoten und Aufziehen mittels Leine – mit Seitenangaben zu den Bestimmungen', meta: 'PDF · 11 Seiten · 1,5 MB', datei: 'downloads/traisen/APLE_Atemschutztruppfuehrer_Anleitung.pdf' }
     ]
   },
   {
     id: 'feuerwehr2',
     name: 'Feuerwehr 2 (Platzhalter)',
+    kurz: 'Feuerwehr 2',
     fahrzeug: 'Fahrzeug folgt',
     code: '9af15b336e6a9619928537df30b2e6a2376569fcf9d7e773eccede65606529a0',
+    bild: '',
     trainer: '',
+    statsKey: '',
+    geraete: 0,
     downloads: []
   }
 ];
@@ -131,43 +206,94 @@ async function sha256(t){
   const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
   return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2,'0')).join('');
 }
+const SVG = {
+  car:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 17V8a1 1 0 0 1 1-1h11v10M14 10h4l3 4v3h-7"/><circle cx="6.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/></svg>',
+  quiz: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>',
+  doc:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>',
+  play: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg>',
+  go:   '<svg class="go" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>',
+  down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 11l6 6 6-6M5 21h14"/></svg>'
+};
 
 /* ==========================================================
    3. Anmeldung: Feuerwehr wählen + Code
    ========================================================== */
 let gewaehlt = FEUERWEHREN[0].id;
 function zeigeAnmeldung(){
-  app.innerHTML = `<div class="panel">
-    <h2>Welche Feuerwehr bist du?</h2>
+  app.innerHTML = `<div class="two">
+   <div class="panel intro">
+    <div class="eyebrow">Ausbildungsprüfung Löscheinsatz</div>
+    <h2>Dein Fahrzeug.<br>Deine Prüfung.</h2>
+    <p class="muted" style="margin:0">Lernen mit Fotos vom eigenen Fahrzeug – direkt am Handy, wann immer du Zeit hast.</p>
+    <ul class="feat">
+     <li><span class="ic">${SVG.car}</span><span><b>Wo liegt was?</b><span class="muted small">Geräte dem richtigen Geräteraum zuordnen, mit Foto und Markierung</span></span></li>
+     <li><span class="ic">${SVG.quiz}</span><span><b>Quiz &amp; Lernstand</b><span class="muted small">Was du falsch hast, kommt öfter dran</span></span></li>
+     <li><span class="ic">${SVG.doc}</span><span><b>Unterlagen zum Download</b><span class="muted small">Lernhilfen und Anleitungen als PDF</span></span></li>
+    </ul>
+   </div>
+   <div class="panel">
+    <h2>Anmelden</h2>
+    <div class="muted small">Welche Feuerwehr bist du?</div>
     <div class="fw-list">${FEUERWEHREN.map(f => `<button class="fw${f.id===gewaehlt?' on':''}" data-id="${f.id}"><span class="dot"></span><span><b>${esc(f.name)}</b><span class="muted small">${esc(f.fahrzeug)}</span></span></button>`).join('')}</div>
     <label for="code">Zugangscode</label>
-    <input id="code" type="password" autocomplete="off" autocapitalize="characters" placeholder="Code von deinem Kommando">
-    <div style="margin-top:12px"><button class="btn" id="los">Weiter</button></div>
+    <input id="code" class="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="••••">
+    <div class="muted small" style="margin-top:6px">Den Code bekommst du von deinem Kommando.</div>
+    <button class="btn full" id="los">Weiter ${SVG.go}</button>
     <div class="err" id="err">Der Code passt nicht zu dieser Feuerwehr.</div>
+   </div>
   </div>`;
-  app.querySelectorAll('.fw').forEach(b => b.onclick = () => { gewaehlt = b.dataset.id; zeigeAnmeldung(); });
-  const inp = document.getElementById('code');
+  app.querySelectorAll('.fw').forEach(b => b.onclick = () => {
+    gewaehlt = b.dataset.id;
+    app.querySelectorAll('.fw').forEach(x => x.classList.toggle('on', x === b));
+    document.getElementById('code').focus();
+  });
+  const inp = document.getElementById('code'), err = document.getElementById('err');
   const pruefen = async () => {
     const f = FEUERWEHREN.find(x => x.id === gewaehlt);
-    if (await sha256(inp.value.trim().toUpperCase()) === f.code) { LS.set(KEY, f.id); zeigeFeuerwehr(f); }
-    else document.getElementById('err').style.display = 'block';
+    if (await sha256(inp.value.trim().toUpperCase()) === f.code) { LS.set(KEY, f.id); zeigeFeuerwehr(f); window.scrollTo(0,0); }
+    else { err.style.display = 'block'; inp.classList.remove('shake'); void inp.offsetWidth; inp.classList.add('shake'); inp.select(); }
   };
   document.getElementById('los').onclick = pruefen;
   inp.onkeydown = e => { if (e.key === 'Enter') pruefen(); };
 }
 
 /* ==========================================================
-   4. Seite der Feuerwehr: Trainer + Downloads
+   4. Seite der Feuerwehr: Trainer, Lernstand, Downloads
    ========================================================== */
+function lernstand(f){
+  let st = {}; try { st = JSON.parse(LS.get(f.statsKey) || '{}') || {}; } catch(e) {}
+  let r = 0, n = 0, gekonnt = 0;
+  Object.values(st).forEach(s => { r += s.r || 0; n += (s.r || 0) + (s.f || 0); if (s.r > 0) gekonnt++; });
+  return { r, n, gekonnt };
+}
 function zeigeFeuerwehr(f){
-  app.innerHTML = `<div class="panel">
-    <div class="row"><div><h2 style="margin:0">${esc(f.name)}</h2><div class="muted">${esc(f.fahrzeug)}</div></div>
-    <button class="btn sec" id="wechsel">Feuerwehr wechseln</button></div>
+  const s = f.statsKey ? lernstand(f) : null;
+  const pct = s && f.geraete ? Math.min(100, Math.round(s.gekonnt / f.geraete * 100)) : 0;
+  app.innerHTML = `
+  <section class="hero" style="${f.bild ? `background-image:url('${f.bild}')` : ''}">
+   <div class="in">
+    <div><span class="chip">Angemeldet</span><h2 class="cond">${esc(f.name)}</h2><div class="veh">${esc(f.fahrzeug)}</div></div>
+    <button class="btn sec" id="wechsel">Feuerwehr wechseln</button>
+   </div>
+  </section>
+  ${f.trainer ? `<a class="cta" href="${f.trainer}"><span class="ic">${SVG.play}</span><span><b>APLE-Trainer starten</b>Zuordnen, Quiz und Lernen mit Fotos von unserem Fahrzeug</span>${SVG.go}</a>`
+              : `<div class="panel"><h2>Trainer folgt</h2><div class="muted">Sobald Fotos und Beladeplan von diesem Fahrzeug da sind, kommt der Trainer hier hin.</div></div>`}
+  <div class="two">
+   ${s ? `<div class="panel"><div class="eyebrow">Dein Lernstand</div><h2>${s.n ? (pct >= 90 ? 'Fast prüfungsreif!' : pct >= 50 ? 'Gut unterwegs' : 'Dranbleiben') : 'Noch nicht gestartet'}</h2>
+     <div class="stats"><div><b>${s.gekonnt}<span class="small muted" style="font-family:Barlow"> / ${f.geraete}</span></b><span class="small muted">gekonnt</span></div>
+     <div><b>${s.n}</b><span class="small muted">Antworten</span></div>
+     <div><b>${s.n ? Math.round(s.r / s.n * 100) + ' %' : '–'}</b><span class="small muted">richtig</span></div></div>
+     <div class="meter"><i style="width:${pct}%"></i></div></div>` : ''}
+   <div class="panel"><div class="eyebrow">Downloads</div><h2>Unterlagen</h2>
+    ${f.downloads.length ? f.downloads.map(d => `<a class="dl" href="${d.datei}" download><span class="doc">PDF</span><span><b>${esc(d.titel)}</b><span class="muted small">${esc(d.info)}</span><div class="meta">${esc(d.meta)}</div></span><span class="get">${SVG.down}</span></a>`).join('') : '<div class="muted">Noch keine Unterlagen.</div>'}
+   </div>
   </div>
-  ${f.trainer ? `<a class="big" href="${f.trainer}"><b>APLE-Trainer öffnen →</b>Wo liegt welches Gerät? Zuordnen, Quiz und Lernen mit Fotos von unserem Fahrzeug.</a>`
-              : `<div class="panel"><b>Der Trainer für dieses Fahrzeug folgt.</b><div class="muted small">Sobald Fotos und Beladeplan da sind, kommt er hier hin.</div></div>`}
-  <div class="panel"><h2>Downloads</h2>
-    ${f.downloads.length ? f.downloads.map(d => `<a class="dl" href="${d.datei}" download><span class="ic">PDF</span><span><b>${esc(d.titel)}</b><span class="muted small">${esc(d.info)}</span></span></a>`).join('') : '<div class="muted">Noch keine Downloads.</div>'}
+  <div class="panel"><div class="eyebrow">Tipp</div><h2>Als App aufs Handy</h2>
+   <ul class="tips small">
+    <li><b>iPhone (Safari):</b> unten auf <i>Teilen</i> tippen → <i>Zum Home-Bildschirm</i>.</li>
+    <li><b>Android (Chrome):</b> oben rechts auf <i>⋮</i> → <i>App installieren</i> bzw. <i>Zum Startbildschirm hinzufügen</i>.</li>
+    <li>Dein Lernstand bleibt auf deinem Handy gespeichert.</li>
+   </ul>
   </div>`;
   document.getElementById('wechsel').onclick = () => { LS.del(KEY); zeigeAnmeldung(); };
 }

@@ -4,47 +4,90 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>APLE-Trainer TLFA 3000 · BTF Traisen</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="../../logos/btf-traisen.png">
+<link rel="apple-touch-icon" href="../../icon-180.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#15171a">
 <style>
+/* ==========================================================
+   1. Schriften (lokal, keine Google-Verbindung)
+   ========================================================== */
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(../../fonts/barlow-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(../../fonts/barlow-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(../../fonts/barlow-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Barlow;font-weight:700;font-display:swap;src:url(../../fonts/barlow-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:600;font-display:swap;src:url(../../fonts/barlow-condensed-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:700;font-display:swap;src:url(../../fonts/barlow-condensed-latin-700-normal.woff2) format('woff2')}
+
+/* ==========================================================
+   2. Farben und Grundlagen
+   ========================================================== */
 :root{
-  --red:#c8102e; --red-d:#9b0c23; --ink:#1c1e22; --muted:#6b6f76; --line:#dcdcd6;
-  --bg:#f3f2ee; --card:#fff; --ok:#1f8a4c; --ok-bg:#e3f4ea; --bad:#b3261e; --bad-bg:#fbe7e5;
+  --red:#c8102e; --red-d:#a00d25; --red-soft:#fdecee; --ink:#15171a; --ink-2:#23262b; --muted:#6a6e75; --line:#e4e2dc;
+  --bg:#efeee9; --card:#fff; --ok:#1f8a4c; --ok-bg:#e6f5ec; --bad:#b3261e; --bad-bg:#fcebe9;
   --hl:#ffc627; --steel:#8e949b; --steel-d:#5f656c;
+  --sh:0 1px 2px rgba(21,23,26,.06),0 6px 22px rgba(21,23,26,.06);
+  --r:14px;
 }
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Barlow,system-ui,sans-serif;font-size:16px;line-height:1.4}
-button{font:inherit;cursor:pointer}
-header{background:var(--ink);color:#fff;padding:12px 16px 0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Barlow,system-ui,sans-serif;font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+
+/* ==========================================================
+   3. Kopfbereich
+   ========================================================== */
+header{background:linear-gradient(180deg,#1d2024,var(--ink));color:#fff;padding:12px 16px 12px;border-bottom:3px solid var(--red)}
 .hrow{display:flex;align-items:center;gap:12px;max-width:980px;margin:0 auto}
-.logo{width:38px;height:38px;border-radius:8px;background:var(--red);display:grid;place-items:center;flex:none}
-.logo svg{width:24px;height:24px}
-h1{font-family:'Barlow Condensed',sans-serif;font-size:1.45rem;margin:0;letter-spacing:.3px;line-height:1.1}
-.sub{font-size:.85rem;color:#b9bcc2}
-nav{display:flex;gap:2px;max-width:980px;margin:10px auto 0;overflow-x:auto}
-nav button{background:none;border:0;color:#c9ccd1;padding:10px 14px;font-weight:600;border-bottom:3px solid transparent;white-space:nowrap}
-nav button.on{color:#fff;border-bottom-color:var(--red)}
-main{max-width:980px;margin:0 auto;padding:16px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
-h2{font-family:'Barlow Condensed',sans-serif;font-size:1.35rem;margin:0 0 8px}
+.back{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;text-decoration:none;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+.back:hover{background:rgba(255,255,255,.16)}
+.back svg{width:18px;height:18px}
+.hlogo{width:44px;height:44px;border-radius:50%;background:#fff;padding:2px;object-fit:contain;flex:none;box-shadow:0 0 0 2px rgba(255,255,255,.12)}
+h1{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.5rem;margin:0;letter-spacing:.4px;line-height:1.05;text-transform:uppercase}
+.sub{font-size:.82rem;color:#aeb2b9;letter-spacing:.2px}
+.hp{background:#fff;border-radius:8px;padding:5px 9px;display:flex;align-items:center;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.hp img{height:20px;width:auto;display:block}
+nav{display:flex;gap:4px;max-width:980px;margin:12px auto 0;overflow-x:auto;scrollbar-width:none;padding:3px;background:rgba(255,255,255,.06);border-radius:12px}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:1 0 auto;background:none;border:0;color:#c4c8ce;padding:8px 12px;font-weight:600;border-radius:9px;white-space:nowrap;transition:background .15s,color .15s}
+nav button:hover{color:#fff;background:rgba(255,255,255,.06)}
+nav button.on{color:#fff;background:var(--red);box-shadow:0 2px 8px rgba(200,16,46,.45)}
+
+/* ==========================================================
+   4. Inhalt, Karten, Knöpfe
+   ========================================================== */
+main{max-width:980px;margin:0 auto;padding:16px 16px 28px}
+.panel{background:var(--card);border-radius:var(--r);padding:18px;margin-bottom:14px;box-shadow:var(--sh)}
+h2{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.55rem;margin:0 0 8px;letter-spacing:.2px}
 h3{margin:0 0 6px;font-size:1.05rem}
+.eyebrow{font-size:.74rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--red);margin:0 0 4px}
 .muted{color:var(--muted)}
 .small{font-size:.875rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.mode{display:block;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;border-left:5px solid var(--red)}
-.mode:hover{border-color:var(--red)}
-.mode b{display:block;font-size:1.1rem;margin-bottom:2px}
-.btn{background:var(--red);color:#fff;border:0;border-radius:8px;padding:10px 16px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px}
+.mode{display:flex;align-items:center;gap:14px;text-align:left;background:var(--card);border:0;border-radius:var(--r);padding:16px;box-shadow:var(--sh);transition:transform .12s,box-shadow .12s}
+.mode:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(21,23,26,.06),0 12px 28px rgba(21,23,26,.1)}
+.mode .ic{flex:none;width:46px;height:46px;border-radius:12px;background:var(--red-soft);color:var(--red);display:grid;place-items:center}
+.mode .ic svg{width:24px;height:24px}
+.mode b{display:block;font-size:1.12rem;margin-bottom:1px}
+.mode .go{margin-left:auto;color:#b7bbc1;flex:none}
+.btn{background:var(--red);color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:700;letter-spacing:.2px;box-shadow:0 2px 6px rgba(200,16,46,.3)}
 .btn:hover{background:var(--red-d)}
-.btn.sec{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.sec{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}
 .btn.sec:hover{border-color:var(--ink)}
-.btn.ghostbtn{background:none;color:var(--muted);border:0;padding:6px 8px;text-decoration:underline}
+.btn.ghostbtn{background:none;color:var(--muted);border:0;padding:6px 0;text-decoration:underline;box-shadow:none;font-weight:500}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.stat{display:flex;gap:20px;flex-wrap:wrap}
-.stat div b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:1.8rem;line-height:1}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.seg button{background:#fff;border:0;padding:7px 12px;font-weight:600;color:var(--muted)}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat div{background:#f6f5f1;border-radius:12px;padding:12px}
+.stat div b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:2rem;line-height:1}
+.meter{height:8px;border-radius:5px;background:#ecebe6;overflow:hidden;margin:12px 0 4px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--red),#e8475f);border-radius:5px}
+.seg{display:inline-flex;background:#f1f0ec;border-radius:10px;padding:3px;gap:2px}
+.seg button{background:none;border:0;padding:6px 14px;font-weight:700;color:var(--muted);border-radius:8px}
 .seg button.on{background:var(--ink);color:#fff}
+.wozu{display:block;color:var(--ok);font-size:.84rem;font-weight:500;margin-top:2px}
+.wozu::before{content:'Wozu: ';font-weight:700}
+td .wozu::before{content:''}
+.hello{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 
 /* Fahrzeug (SVG) */
 .sides{display:grid;gap:10px}
@@ -148,10 +191,57 @@ code{background:#eceae4;padding:1px 5px;border-radius:4px;font-size:.9em}
 .light{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:200;display:grid;place-items:center;cursor:zoom-out;padding:10px}
 .light img{max-width:100%;max-height:100%;border-radius:6px}
 .fachh{font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:.5px;color:var(--red);margin:12px 0 2px}
-.back{color:#fff;text-decoration:none;font-size:1.5rem;font-weight:700;padding:0 4px}
-.hlogo{width:42px;height:42px;border-radius:50%;background:#fff;padding:2px;object-fit:contain;flex:none}
-.hp{background:#fff;border-radius:7px;padding:4px 8px;display:flex;align-items:center}.hp img{height:20px;width:auto;display:block}
-@media (max-width:560px){.hp{display:none}}
+
+/* ==========================================================
+   9. Feinschliff (überschreibt Grundstile weiter oben)
+   ========================================================== */
+.wo{background:#fff;border:1.5px solid var(--ink);border-radius:999px;padding:3px 11px;font-weight:700;font-size:.8rem;white-space:nowrap}
+.wo:hover{background:var(--hl);border-color:var(--hl)}
+.note{background:#fff8dc;border-left:4px solid var(--hl);border-radius:10px;padding:10px 12px;margin-top:14px;font-size:.9rem}
+.stage{background:linear-gradient(var(--bg) 85%,rgba(239,238,233,0));padding:8px 0 12px}
+.bar{height:6px;background:#e2e0da;border-radius:4px}
+.bar i{background:linear-gradient(90deg,var(--red),#e8475f);border-radius:4px;transition:width .3s}
+.dcard{border:0;border-radius:var(--r);box-shadow:0 0 0 2px var(--ink),0 6px 0 -1px var(--ink),0 10px 22px rgba(0,0,0,.12)}
+.dcard .nm{font-family:'Barlow Condensed',sans-serif;font-size:1.45rem;letter-spacing:.2px;line-height:1.1}
+.fb{border-radius:12px}
+.fb.ok{border:1px solid #bfe3cc}.fb.bad{border:1px solid #f2c4bf}
+.q{font-family:'Barlow Condensed',sans-serif;font-size:1.5rem;line-height:1.15;letter-spacing:.2px}
+.opt{border-radius:12px;padding:14px 16px;transition:border-color .12s,background .12s}
+.opt:hover:not(:disabled){border-color:var(--ink);background:#fafaf8}
+table{font-size:.94rem}
+td,th{padding:9px 6px;border-bottom:1px solid #efede8}
+tr:last-child td{border-bottom:0}
+.fachh{font-size:.74rem;letter-spacing:1px;margin:16px 0 2px}
+.photos{gap:10px}
+.photos img{border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.12);transition:transform .15s}
+.photos img:hover{transform:scale(1.02)}
+.light{background:rgba(10,11,13,.92);backdrop-filter:blur(3px)}
+.light img{border-radius:10px}
+.light::after{content:'✕';position:fixed;top:12px;right:16px;color:#fff;font-size:1.4rem;opacity:.8}
+.qphoto{border-radius:12px}
+.result-big{font-size:3.4rem;color:var(--red)}
+input[type=search]{border-radius:10px;padding:11px 14px;background:#f8f7f4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%236a6e75' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='m13 13 4 4'/%3E%3C/svg%3E") no-repeat 12px center;padding-left:38px}
+input[type=search]:focus{background-color:#fff;border-color:var(--ink);outline:0}
+.offcar{margin-top:6px}
+.offcar li{margin:4px 0}
+@media (max-width:560px){
+  header{padding:10px 12px 10px}
+  .hrow{gap:10px}
+  .hlogo{width:38px;height:38px}
+  h1{font-size:1.3rem}
+  .hp{display:none}
+  nav{margin-top:10px}
+  nav button{padding:8px 9px;font-size:.95rem}
+  main{padding:12px 10px 24px}
+  .panel{padding:14px;border-radius:12px}
+  .q{font-size:1.3rem}
+  .stat div{padding:10px}
+  .stat div b{font-size:1.6rem}
+}
+.exam{border-left:4px solid var(--red)}
+.exam li{margin:3px 0}
+.hint-m{display:none;color:var(--muted);font-size:.86rem;margin-top:2px}
+@media (max-width:560px){.hint-m{display:block}.hint-d{display:none}}
 </style>
 </head>
 <body>
@@ -159,11 +249,11 @@ code{background:#eceae4;padding:1px 5px;border-radius:4px;font-size:.9em}
 try{if(localStorage.getItem('btf_feuerwehr')!=='traisen')location.replace('../../index.html')}catch(e){}</script>
 <header>
   <div class="hrow">
-    <a class="back" href="../../index.html" title="Zur Übersicht">←</a>
+    <a class="back" href="../../index.html" title="Zur Übersicht" aria-label="Zur Übersicht"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a>
     <img class="hlogo" src="../../logos/btf-traisen.png" alt="">
     <div style="flex:1;min-width:0">
-      <h1>APLE-Trainer · TLFA 3000 AT2</h1>
-      <div class="sub">BTF Traisen · Rosenbauer AT2</div>
+      <h1>APLE-Trainer</h1>
+      <div class="sub">TLFA 3000/200 · BTF Traisen</div>
     </div>
     <span class="hp"><img src="../../logos/voestalpine.svg" alt="voestalpine"></span>
     <span class="hp"><img src="../../logos/gf.svg" alt="+GF+"></span>
@@ -173,7 +263,7 @@ try{if(localStorage.getItem('btf_feuerwehr')!=='traisen')location.replace('../..
     <button data-v="drill">Zuordnen</button>
     <button data-v="quiz">Quiz</button>
     <button data-v="learn">Lernen</button>
-    <button data-v="list">Beladeliste</button>
+    <button data-v="list">Liste</button>
   </nav>
 </header>
 <main id="app"></main>
@@ -183,19 +273,19 @@ try{if(localStorage.getItem('btf_feuerwehr')!=='traisen')location.replace('../..
    Quelle: Beladeplan B02769-CA (Voest/Traisen), Fotos vom 14.11. und 26.11.2026
    Stand nach Fotos (gelbe Fachschilder), ergänzt um den Beladeplan wo kein Foto da ist.
    Format: Gerät;Geräteraum;Fach;Hinweis;Foto x,y[,Radius] (Prozent im Foto, mehrere Punkte mit Leerzeichen) */
-const LIST_STAND='Nur Geräte der Prüfungskarten Gerätekunde (08/2024) · Stand 02.12.2026';
+const LIST_STAND='Geräte der Prüfungskarten Gerätekunde (08/2024) · Stand 07.12.2026';
 const DATA = `Gerät;Geräteraum;Fach;Hinweis;Foto x,y
 Absperrband (Satz);MR;Sitzbank hinten;rot-weiß, unter dem Sitz;mr-sitzbank-hinten-oben 33,76 | mr-sitzbank-hinten-fach 52,46
-Arbeitsleine;G3;Drehplateau;2 Fächer;gr3 72,36 72,49
+Arbeitsleine;G3;Drehplateau;Arbeitsleine 20 m – 2 Fächer;gr3 72,36 72,49
 Arbeitsmesser;MR;;links, gleich hinter der Fahrertür;mr-arbeitsmesser 50,45
-Bindemittel;G2;Geräteraum;;gr2-geraeteraum-kanister 20,62 | gr2-geraeteraum-unterlagshoelzer 22,40
-Bolzenschneider;G1;Drehfach oben vorne;;gr1-drehfach-vorne 74,40 | gr1-drehfach-vorne-rechts 78,55
-Brechstange (Brecheisen);G1;Tiefraum;an der Seitenwand;gr1-geraeteraum 28,72
-Brechstange (Brecheisen);G1;Drehfach oben vorne;Fachschild „Brecheisen“;gr1-brecheisen 45,50 | gr1-drehfach-vorne 61,40 | gr1-drehfach-vorne-rechts 33,45
-C-Hydroschild;G5;Drehfach hinten;;gr5-drehfach-hinten 37,33
+Bindemittel;G2;Geräteraum;Ölbindemittel Absodan;gr2-geraeteraum-kanister 20,62 | gr2-geraeteraum-unterlagshoelzer 22,40
+Bolzenschneider;G1;Drehfach oben vorne;Bolzenschneider 750;gr1-drehfach-vorne 74,40 | gr1-drehfach-vorne-rechts 78,55
+Brechstange (Brecheisen);G1;Tiefraum;Brecheisen 1300 – an der Seitenwand;gr1-geraeteraum 28,72
+Brechstange (Brecheisen);G1;Drehfach oben vorne;Brecheisen 600 – Fachschild „Brecheisen“;gr1-brecheisen 45,50 | gr1-drehfach-vorne 61,40 | gr1-drehfach-vorne-rechts 33,45
+C-Hydroschild;G5;Drehfach hinten;Hydroschild C;gr5-drehfach-hinten 37,33
 C-Mehrzweckstrahlrohr;G5;Drehfach vorne;2 Stk.;gr5-drehfach-vorne 77,40
 C-Mehrzweckstrahlrohr;G5;Geräteraum;1 Stk.;
-D-Saugschlauch für Zumischer;G6;Geräteraum;schwarz, links neben den Kanistern (Fachschild „D-Saugschlauch“);gr6-schaumkanister 22,55 | gr6 47,62
+D-Saugschlauch für Zumischer;G6;Geräteraum;Saugschlauch D 1500 – schwarz, links neben den Kanistern (Fachschild „D-Saugschlauch“);gr6-schaumkanister 22,55 | gr6 47,62
 Druckbegrenzungsventil B;G5;Drehfach hinten;;gr5-drehfach-hinten 20,68
 Druckschlauch B;G3;Geräteraum;5 Stk.;gr3 30,75
 Druckschlauch B;G4;Geräteraum;5 Stk.;gr4-drehfach 70,72
@@ -203,100 +293,101 @@ Druckschlauch C;G3;Geräteraum;4 Stk.;gr3 80,75
 Druckschlauch C;G4;Geräteraum;4 Stk.;gr4-drehfach 24,72
 Druckschlauch C;G5;Geräteraum;2 Stk., oben;gr5 52,18 | gr5-hd-verlaengerung 15,45
 Einreißhaken (Feuerhaken);DACH;;2 Stk., Holzstangen, laut Beladeplan „Einreißhaken“;dach-leiter 72,52
-Einweghandschuh;MR;Sitzbank hinten;1 Packung (blaue Box), unter dem Sitz;mr-sitzbank-hinten-oben 30,55 | mr-sitzbank-hinten 45,84,15
-Fass-/Stichschaufel;G1;Geräteraum;2 Stk., Stiele oben;gr1-geraeteraum 24,10,12
-Fass-/Stichschaufel;G1;Geräteraum;Stiele oben;gr1-geraeteraum 24,10,12
-Feuerwehraxt;G1;Drehfach oben vorne;2 Stk.;gr1-drehfach-vorne 41,15 57,16
-Feuerwehrgurt;MR;Sitzbank hinten;3 Stk. in Tasse;mr-sitzbank-hinten 62,73
-Hacke;G1;Drehfach oben vorne;;gr1-drehfach-vorne 52,33 | gr1-drehfach-vorne-rechts 8,25
-Hacke;G1;Drehfach oben vorne;;gr1-drehfach-vorne 47,25 | gr1-drehfach-vorne-links 72,25
-Handfunksprechgerät;FH;;vorne beim Gruppenkommandanten – das Funkgerät selbst ist nicht im Fahrzeug;
-Handsäge;G1;Drehfach oben vorne;;gr1-drehfach-vorne 34,30 | gr1-drehfach-vorne-links 37,45
+Einweghandschuh;MR;Sitzbank hinten;Einweghandschuhe – 1 Packung (blaue Box), unter dem Sitz;mr-sitzbank-hinten-oben 30,55 | mr-sitzbank-hinten 45,84,15
+Fass-/Stichschaufel;G1;Geräteraum;Fassschaufel – 2 Stk., Stiele oben;gr1-geraeteraum 24,10,12
+Fass-/Stichschaufel;G1;Geräteraum;Spaten – Stiele oben;gr1-geraeteraum 24,10,12
+Feuerwehraxt;G1;Drehfach oben vorne;FW-Axt – 2 Stk.;gr1-drehfach-vorne 41,15 57,16
+Feuerwehrgurt;MR;Sitzbank hinten;FW-Gurt – 3 Stk. in Tasse;mr-sitzbank-hinten 62,73
+Hacke;G1;Drehfach oben vorne;Hacke kurz (Handbeil);gr1-drehfach-vorne 52,33 | gr1-drehfach-vorne-rechts 8,25
+Hacke;G1;Drehfach oben vorne;Hacke lang (Forstaxt);gr1-drehfach-vorne 47,25 | gr1-drehfach-vorne-links 72,25
+Handfunksprechgerät;FH;;Halterung Handfunkgerät – vorne beim Gruppenkommandanten – das Funkgerät selbst ist nicht im Fahrzeug;
+Handsäge;G1;Drehfach oben vorne;Bogensäge 915;gr1-drehfach-vorne 34,30 | gr1-drehfach-vorne-links 37,45
 Handscheinwerfer;FH;Mittelkonsole;1 Stk., gelb, in der Ladehalterung;fh-mittelkonsole-fach 46,38
 Handscheinwerfer;MR;;3 Stk., Ex-Ausführung in Ladehalterung;mr-handscheinwerfer 44,70
-HD-Kupplungsschlüssel;G5;Drehfach vorne;2 Stk., Fachschild „Kupplungsschl. H“;gr5-drehfach-vorne 55,63
-HD-Schlauch;G5;Geräteraum;4 Stk., lila Gurt „H“, oben;gr5 70,18 | gr5-hd-verlaengerung 62,50
-HD-Schlauch;HECK;Pumpenraum;Druckschlauch HD 60 m auf E-Haspel;heck-pumpenraum 52,35
+HD-Kupplungsschlüssel;G5;Drehfach vorne;Kupplungsschlüssel HD – 2 Stk., Fachschild „Kupplungsschl. H“;gr5-drehfach-vorne 55,63
+HD-Schlauch;G5;Geräteraum;HD-Verlängerung – 4 Stk., lila Gurt „H“, oben;gr5 70,18 | gr5-hd-verlaengerung 62,50
+HD-Schlauch;HECK;Pumpenraum;HD-Haspel – Druckschlauch HD 60 m auf E-Haspel;heck-pumpenraum 52,35
 Hebekissen;G4;Drehfach;max. 8,0 bar;gr4-drehfach 40,25
 B-Mehrzweckstrahlrohr;G5;Drehfach vorne;;gr5-drehfach-vorne 95,40
 Hohlstrahlrohr C;G5;Drehfach vorne;;gr5-drehfach-vorne 86,52
-Kamintürschlüssel;G1;Drehfach oben hinten;in einer Lade der schwarzen Werkzeugtrage (SW-Stahl), unten im Fach;gr1-kamintuerschluessel 38,45 | gr1-drehfach-hinten 37,84
-Kohlendioxidlöscher;G6;Geräteraum;;gr6 34,55
+Kamintürschlüssel;G1;Drehfach oben hinten;Rauchfangtürschlüssel – in einer Lade der schwarzen Werkzeugtrage (SW-Stahl), unten im Fach;gr1-kamintuerschluessel 38,45 | gr1-drehfach-hinten 37,84
+Kohlendioxidlöscher;G6;Geräteraum;Löscher CO2;gr6 34,55
 Korbtrage;DACH;;rot, auf der Dachkiste;dach-werfer 75,33
-Kraftstoffkanister;G2;Geräteraum;für das Fahrzeug (Diesel);gr2-geraeteraum-kanister 60,85 | gr2-geraeteraum-unterlagshoelzer 70,88
-Kraftstoffkanister;G2;Geräteraum;;gr2-geraeteraum-kanister 75,23
-Kraftstoffkanister;G2;Geräteraum;für den Stromerzeuger (Benzin), mit Einfüllstutzen;gr2-geraeteraum-schneeketten 66,28
+Kraftstoffkanister;G2;Geräteraum;Treibstoffkanister 20 l – für das Fahrzeug (Diesel);gr2-geraeteraum-kanister 60,85 | gr2-geraeteraum-unterlagshoelzer 70,88
+Kraftstoffkanister;G2;Geräteraum;Einfüllstutzen;gr2-geraeteraum-kanister 75,23
+Kraftstoffkanister;G2;Geräteraum;Treibstoffkanister 10 l – für den Stromerzeuger (Benzin), mit Einfüllstutzen;gr2-geraeteraum-schneeketten 66,28
 Nasslöscher;G6;Geräteraum;;gr6 21,58
-Kupplungsschlüssel ABC;G5;Geräteraum;3 Stk.;gr5-drehfach-vorne 12,82
-Leinensatz für Saugschlauchleitung;G5;Geräteraum;1 Satz;gr5-drehfach-vorne 80,82
-Lichtfluter;G2;Drehfach oben hinten;2 Stk.;gr2-drehfach-hinten 78,24
-Lichtfluter;HECK;Pumpenraum;mit 4 Lichtflutern;
+Kupplungsschlüssel ABC;G5;Geräteraum;ABC-Kupplungsschlüssel – 3 Stk.;gr5-drehfach-vorne 12,82
+Leinensatz für Saugschlauchleitung;G5;Geräteraum;Saugerleinen – 1 Satz;gr5-drehfach-vorne 80,82
+Lichtfluter;G2;Drehfach oben hinten;Fluter 500 W – 2 Stk.;gr2-drehfach-hinten 78,24
+Lichtfluter;HECK;Pumpenraum;Lichtmast pneumatisch – mit 4 Lichtflutern;
 Löschdecke;G3;Drehplateau;2 Fächer;gr3 61,24 17,49
-Löscheimer;G2;Geräteraum;;gr2-drehfach-hinten 10,40 | gr2-loescheimer 25,60
+Löscheimer;G2;Geräteraum;Löscheimer Stahlblech;gr2-drehfach-hinten 10,40 | gr2-loescheimer 25,60
 Meldermappe (Einsatzleitermappe);FH;Mittelkonsole;rote Mappe (Dönges), steckt vorne im Fach;fh-einsatzleitermappe 50,40 | fh-mittelkonsole 30,62
-Motorkettensäge;G1;Drehfach oben hinten;;gr1-drehfach-hinten 52,19
-Not-Rettungsgeräte-Set;G3;Drehplateau;;gr3 38,35
-Ölwehr-Grundausrüstung;G2;Geräteraum;;gr2-geraeteraum-kanister 20,62 | gr2-geraeteraum-unterlagshoelzer 22,40
-Ölwehr-Grundausrüstung;G4;Drehfach;max. 2,0 bar;gr4-drehfach 72,25
-Ölwehr-Grundausrüstung;G4;Drehfach;;gr4-drehfach 58,43
-Ölwehr-Grundausrüstung;G4;Drehfach;;gr4-drehfach 81,43
+Motorkettensäge;G1;Drehfach oben hinten;Motorsäge;gr1-drehfach-hinten 52,19
+Not-Rettungsgeräte-Set;G3;Drehplateau;Notrettungsset;gr3 38,35
+Ölwehr-Grundausrüstung;G2;Geräteraum;Ölbindemittel Absodan;gr2-geraeteraum-kanister 20,62 | gr2-geraeteraum-unterlagshoelzer 22,40
+Ölwehr-Grundausrüstung;G4;Drehfach;Rohrdichtkissen – max. 2,0 bar;gr4-drehfach 72,25
+Ölwehr-Grundausrüstung;G4;Drehfach;Gully-Ei;gr4-drehfach 58,43
+Ölwehr-Grundausrüstung;G4;Drehfach;Kanister Bioversal;gr4-drehfach 81,43
 Pressluftatmer;MR;;3 Stk., in den Lehnen der Sitzbank vorne;mr-sitzbank-vorne 55,38
-Pulverlöscher;FH;;Pulver 2 kg;
-Pulverlöscher;G6;Geräteraum;Pulver 12 kg;
+Pulverlöscher;FH;;Löscher P2 (Pulver 2 kg);
+Pulverlöscher;G6;Geräteraum;Löscher P12 (Pulver 12 kg);
 Radkeil;HECK;außen;2 Stk., unten links und rechts (Fachschild);heck-pumpenraum 8,90 93,92
-Reserve-Pressluftflaschensatz;MR;Sitzbank hinten;1 Satz, unter dem Sitz;mr-sitzbank-hinten-oben 35,12 | mr-sitzbank-hinten 45,84,15
+Reserve-Pressluftflaschensatz;MR;Sitzbank hinten;Reserveflasche – 1 Satz, unter dem Sitz;mr-sitzbank-hinten-oben 35,12 | mr-sitzbank-hinten 45,84,15
 Rettungsleine 30 m mit Beutel;MR;;im orangen Beutel;mr-sitzbank-vorne 46,57
 Rohrdichtkissen;G4;Drehfach;max. 2,0 bar;gr4-drehfach 72,25
 Sammelstück 2B-A;G5;Drehfach hinten;;gr5-drehfach-hinten 82,66
 Erste-Hilfe-Koffer;MR;Sitzbank hinten;orange, unter dem Sitz;mr-sitzbank-hinten-oben 72,58 | mr-sitzbank-hinten-fach 22,35 | mr-sitzbank-hinten 45,84,15
 Saugkorb A mit Ventil;G5;Tiefraum;Fachschild „Saugkopf“;gr5-tiefraum 72,40
-Saugschlauch A;DACH;Dachkiste;4 Stk.;dach-werfer 65,62
+Saugschlauch A;DACH;Dachkiste;Saugschlauch A 2000 mm – 4 Stk.;dach-werfer 65,62
 Schäkel;G1;Drehfach oben vorne;2 Stk.;gr1-drehfach-vorne 51,52 45,55 | gr1-drehfach-vorne-links 89,83
-Schaumlöschausrüstung;G4;Drehfach;;gr4-drehfach 33,41
+Schaumlöschausrüstung;G4;Drehfach;Total Schaumpistole;gr4-drehfach 33,41
 Schaumlöschausrüstung;G6;Tiefraum;Fachschild „Schaumrohr M2“;gr6-tiefraum 70,58 | gr6 60,88
-Schaumlöschausrüstung;G6;Geräteraum;;gr6 66,47
-Schaumlöschausrüstung;G6;Geräteraum;;gr6 27,41
-Schaummittelbehälter;G5;Geräteraum;oben links;gr5 31,19
-Schaummittelbehälter;G6;oben;fest eingebaut, Sthamex 3 % F-15;gr6 45,14
-Schaummittelbehälter;G6;Geräteraum;2 Stk., Fachschild „Schaumkanister 20 L“;gr6-schaumkanister 47,60 80,58 | gr6 56,63
-Schiebleiter;DACH;;Rosenbauer;dach-leiter 50,40
-Schlauchbindensatz mit Tasche;G5;Drehfach hinten;;gr5-drehfach-hinten 83,40
+Schaumlöschausrüstung;G6;Geräteraum;Zumischer Z2;gr6 66,47
+Schaumlöschausrüstung;G6;Geräteraum;Schaumrohr S2;gr6 27,41
+Schaummittelbehälter;G5;Geräteraum;Schaummittelkanister 20 l – oben links;gr5 31,19
+Schaummittelbehälter;G6;oben;Schaummitteltank – fest eingebaut, Sthamex 3 % F-15;gr6 45,14
+Schaummittelbehälter;G6;Geräteraum;Schaummittelkanister 20 l – 2 Stk., Fachschild „Schaumkanister 20 L“;gr6-schaumkanister 47,60 80,58 | gr6 56,63
+Schiebleiter;DACH;;Schiebleiter 2-teilig 8 m – Rosenbauer;dach-leiter 50,40
+Schlauchbindensatz mit Tasche;G5;Drehfach hinten;Schlauchbindenbeutel;gr5-drehfach-hinten 83,40
 Schlauchbrücke;DACH;;2 Paar, Gummi, unter der Leiter;dach-leiter 28,52
 Schlauchhalter;G5;Drehfach hinten;4 Stk.;gr5-drehfach-hinten 12,44
 Schlauchträger;G3;Geräteraum;9 Stk.;gr3 50,64
 Schlauchträger;G4;Geräteraum;9 Stk.;gr4-drehfach 50,62
 Schlauchträger;G5;Geräteraum;6 Stk.;gr5 60,12
-Schnellangriffseinrichtung;HECK;Pumpenraum;Druckschlauch HD 60 m auf E-Haspel;heck-pumpenraum 52,35
-Schnür- und Bindeleinen;G3;Drehplateau;4 Stk.;gr3 85,49
-Schutzkorb für Saugkorb A;G5;Tiefraum;;gr5-tiefraum 70,7
+Schnellangriffseinrichtung;HECK;Pumpenraum;HD-Haspel – Druckschlauch HD 60 m auf E-Haspel;heck-pumpenraum 52,35
+Schnür- und Bindeleinen;G3;Drehplateau;Schnürleine – 4 Stk.;gr3 85,49
+Schutzkorb für Saugkorb A;G5;Tiefraum;Drahtschutzkorb;gr5-tiefraum 70,7
 Standrohr;G2;Drehfach oben vorne;;gr2-drehfach-vorne 62,30
 Stativ;G2;Drehfach oben vorne;2 Stk.;gr2-drehfach-vorne 24,30
 Steuerorgan für die Hebekissen;G2;Drehfach oben hinten;Ventil mit Kugelhahn neben dem Kompressor, Hebekissen im GR 4;gr2-druckluft 52,44
 Straßenbesen;G1;Geräteraum;2 Stk., Stiele oben;gr1-geraeteraum 24,10,12
 Straßenbesen;G2;Geräteraum;beim Löscheimer;gr2-loescheimer 30,35
 Stützkrümmer B;G5;Drehfach vorne;;gr5-drehfach-vorne 58,48
-Trennschleifer;G1;Drehfach oben hinten;;gr1-drehfach-hinten 25,38
+Trennschleifer;G1;Drehfach oben hinten;Winkelschleifer;gr1-drehfach-hinten 25,38
 Übergangsstück A-B;G5;Geräteraum;unten, unter dem Drehfach (Fachschild „Übergangsst. A-B“);gr5-drehfach-vorne 37,80
 Übergangsstück B-C;G5;Tiefraum;1 Stk., an der Wand (Fachschild „Übergangsst. B-C“);gr5-tiefraum-uebergang 47,57
 Übergangsstück B-C;G5;Drehfach vorne;2 Stk., unter dem Verteiler (Fachschild „Übergangsst. B-C“);gr5-drehfach-vorne 46,60
 Übergangsstück B-C;G6;Tiefraum;1 Stk., links an der Wand (Fachschild „Übergangsst. B-C“);gr6-tiefraum-uebergang 21,37 | gr6 11,86
 Überflurhydrantenschlüssel (Hydrantenschlüssel);G5;Drehfach vorne;Überflurhydrantenschlüssel, rechts außen;gr5-hydrantenschluessel 52,45
-Universal Brech- und Trennwerkzeug;G1;Geräteraum;rot, „Force Rescue Unit“, an der Wand unter dem Beladeplan;gr1-universal 33,42
+Universal Brech- und Trennwerkzeug;G1;Geräteraum;Universal-Brechwerkzeug – rot, „Force Rescue Unit“, an der Wand unter dem Beladeplan;gr1-universal 33,42
 Unterflurhydrantenschlüssel;G2;Drehfach oben vorne;;gr2-drehfach-vorne 39,30
 Unterlagshölzer;G1;Geräteraum;durchgehend – auch von GR 2 erreichbar;
 Unterlagshölzer;G2;Geräteraum;neben dem Absodan, durchgehend – auch von GR 1 erreichbar;gr2-geraeteraum-unterlagshoelzer 47,62
-Unterwasserpumpe;G1;Geräteraum;Grindex, 400 V;gr1-geraeteraum 77,65
-Verlängerungskabel;G1;Tiefraum;rote Trommel, nur 400 V;gr1-drehfach-vorne 37,82 | gr1-kabeltrommel-400v 42,60
-Verlängerungskabel;G1;Drehfach oben hinten;schwarze Trommel;gr1-drehfach-hinten 83,78 | gr1-kabeltrommel-230v 46,50
+Unterwasserpumpe;G1;Geräteraum;Tauchpumpe – Grindex, 400 V;gr1-geraeteraum 77,65
+Verlängerungskabel;G1;Tiefraum;kein eigenes – rote Kabeltrommel, nur 400 V;gr1-drehfach-vorne 37,82 | gr1-kabeltrommel-400v 42,60
+Verlängerungskabel;G1;Drehfach oben hinten;kein eigenes – schwarze Kabeltrommel, 230 V;gr1-drehfach-hinten 83,78 | gr1-kabeltrommel-230v 46,50
 Verteiler B-CBC;G5;Drehfach vorne;2 Stk.;gr5-drehfach-vorne 47,25 27,45
 Kabeltrommel 400V;G1;Tiefraum;rote Trommel, nur 400 V;gr1-drehfach-vorne 37,82 | gr1-kabeltrommel-400v 42,60
 Vollmaske (Atemluftmaske);MR;Ablage über den Pressluftatmern;3 Stk., Lagerfläche hinten im Mannschaftsraum;mr-sitzbank-vorne 48,24,14
 Vorschlaghammer 5 kg;G1;Drehfach oben vorne;;gr1-drehfach-vorne 67,50 | gr1-drehfach-vorne-rechts 55,82
 Warnzeichen „Feuerwehr“;MR;;2 Stk., je eines an der Türsäule links und rechts;mr-tuer-links 52,45 | mr-tuer-rechts 50,40
 Wechselstromkabeltrommel 230 V;G1;Drehfach oben hinten;schwarze Trommel;gr1-drehfach-hinten 83,78 | gr1-kabeltrommel-230v 46,50
-Werkzeugsatz mit Trage;G1;Drehfach oben hinten;schwarzer Werkzeugkasten;gr1-drehfach-hinten 37,80
+Werkzeugsatz mit Trage;G1;Drehfach oben hinten;Werkzeugtrage lt. ÖBFV – schwarzer Werkzeugkasten;gr1-drehfach-hinten 37,80
 `;
 
+const WOZU={"Absperrband (Satz)": "Einsatzstelle absperren","Arbeitsleine": "Geräte aufziehen/ablassen, sichern – nicht für Personen","Arbeitsmesser": "Leinen, Gurte, Kleidung durchschneiden","Bindemittel": "ausgelaufenes Öl/Treibstoff aufsaugen","Bolzenschneider": "Ketten, Bolzen, Schlösser durchtrennen","Brechstange (Brecheisen)": "aufhebeln, anheben, aufbrechen","C-Hydroschild": "Wasserschild gegen Hitze und Rauch, schützt Trupp und Objekte","C-Mehrzweckstrahlrohr": "Löschrohr für C-Leitung, Voll- oder Sprühstrahl","D-Saugschlauch für Zumischer": "saugt Schaummittel aus dem Kanister zum Zumischer","Druckbegrenzungsventil B": "schützt die Leitung vor zu hohem Druck","Druckschlauch B": "Zubringer- und Versorgungsleitung (75 mm)","Druckschlauch C": "Angriffsleitung zum Strahlrohr (52 mm)","Einreißhaken (Feuerhaken)": "Glutnester aufreißen, Teile herausziehen (auch „Feuerhaken“)","Einweghandschuh": "Infektionsschutz bei Erster Hilfe","Fass-/Stichschaufel": "Schutt, Bindemittel, Erde schaufeln","Feuerwehraxt": "aufbrechen, Holz und Türen durchschlagen","Feuerwehrgurt": "Halten am Einsatzort, Leine einbinden","Hacke": "Holz hacken, Äste entfernen","Handfunksprechgerät": "Funk im Trupp und zum Gruppenkommandanten","Handsäge": "Holz und Äste sägen","Handscheinwerfer": "Ausleuchten, Ex-geschützt","HD-Kupplungsschlüssel": "HD-Kupplungen öffnen und schließen","HD-Schlauch": "Schnellangriff mit Hochdruck: kleiner Durchfluss, feine Tröpfchen, wenig Wasserschaden","Hebekissen": "Lasten anheben, z. B. Fahrzeug bei eingeklemmter Person","B-Mehrzweckstrahlrohr": "großes Löschrohr für B-Leitung","Hohlstrahlrohr C": "Löschrohr mit einstellbarer Menge, Voll- bis Sprühstrahl","Kamintürschlüssel": "Kamin-/Putztüren öffnen (Kaminbrand)","Kohlendioxidlöscher": "CO₂ – Elektro und Flüssigkeiten, keine Rückstände","Korbtrage": "Verletzte transportieren und retten","Kraftstoffkanister": "Treibstoff nachfüllen","Nasslöscher": "kleine Brände (Klasse A) mit Wasser löschen","Kupplungsschlüssel ABC": "Storz-Kupplungen A, B, C fest- und losmachen","Leinensatz für Saugschlauchleitung": "Saugleitung und Saugkorb sichern/hochziehen","Lichtfluter": "Einsatzstelle ausleuchten","Löschdecke": "kleine Brände ersticken, z. B. brennende Kleidung","Löscheimer": "Wasser transportieren, Kleinbrände löschen","Meldermappe (Einsatzleitermappe)": "Unterlagen und Pläne für den Einsatz (Einsatzleitermappe)","Motorkettensäge": "Bäume und Holz schneiden","Not-Rettungsgeräte-Set": "Notrettung eines Atemschutztrupps","Ölwehr-Grundausrüstung": "Öl binden und abdichten (Bindemittel, Gully-Ei, Dichtkissen)","Pressluftatmer": "umluftunabhängiger Atemschutz","Pulverlöscher": "Pulver – Klassen A, B, C","Radkeil": "Fahrzeug gegen Wegrollen sichern","Reserve-Pressluftflaschensatz": "Flaschen zum Tauschen beim Atemschutzeinsatz","Rettungsleine 30 m mit Beutel": "Personen retten und sichern","Rohrdichtkissen": "Rohre und Kanäle abdichten","Sammelstück 2B-A": "zwei B-Leitungen in eine A-Leitung (Saugseite)","Erste-Hilfe-Koffer": "Erste Hilfe an der Einsatzstelle (Erste-Hilfe-Koffer)","Saugkorb A mit Ventil": "Ansaugen aus offenem Gewässer, Ventil hält Wasser in der Leitung","Saugschlauch A": "Saugleitung zur Pumpe","Schäkel": "Seile und Ketten verbinden (Abschleppen, Heben)","Schaumlöschausrüstung": "Schaum erzeugen: Zumischer + Schaumrohr","Schaummittelbehälter": "Schaummittel für die Schaumerzeugung","Schiebleiter": "Steigen und Retten aus höheren Stockwerken","Schlauchbindensatz mit Tasche": "undichte Schläuche abdichten","Schlauchbrücke": "Schläuche vor Überfahren schützen","Schlauchhalter": "Schlauch an Leitern/Geländern befestigen","Schlauchträger": "Schläuche tragen und auslegen","Schnellangriffseinrichtung": "sofort Wasser abgeben ohne Leitung auszulegen","Schnür- und Bindeleinen": "binden, sichern, abschnüren","Schutzkorb für Saugkorb A": "hält Schmutz und Steine vom Saugkorb fern","Standrohr": "Wasser aus Unterflurhydrant entnehmen","Stativ": "Lichtfluter aufstellen","Steuerorgan für die Hebekissen": "Luft in die Hebekissen geben/ablassen","Straßenbesen": "Bindemittel und Splitter zusammenkehren","Stützkrümmer B": "stützt die Leitung an Kanten (z. B. Fensterbrüstung), verhindert Knicken","Trennschleifer": "Metall schneiden (Winkelschleifer)","Übergangsstück A-B": "A-Kupplung auf B-Kupplung verbinden","Übergangsstück B-C": "B-Kupplung auf C-Kupplung verbinden","Überflurhydrantenschlüssel (Hydrantenschlüssel)": "Überflurhydrant öffnen und schließen","Universal Brech- und Trennwerkzeug": "Kombiwerkzeug: hebeln, aufbrechen, Schlösser und Bleche trennen","Unterflurhydrantenschlüssel": "Unterflurhydrant öffnen (mit Standrohr)","Unterlagshölzer": "unterbauen, abstützen, Hebekissen unterlegen","Unterwasserpumpe": "Wasser auspumpen, z. B. Keller","Verlängerungskabel": "Strom zu Geräten bringen","Verteiler B-CBC": "teilt eine B-Leitung in zwei C- und eine B-Leitung","Kabeltrommel 400V": "Strom verteilen (Drehstrom)","Vollmaske (Atemluftmaske)": "Atemschutzmaske zum Pressluftatmer","Vorschlaghammer 5 kg": "Schlagen, Aufbrechen, Pflöcke einschlagen","Wärmebildkamera": "Personen und Glutnester durch Rauch finden","Warnzeichen „Feuerwehr“": "Einsatzstelle absichern","Wechselstromkabeltrommel 230 V": "Strom zu Geräten bringen (230 V)","Werkzeugsatz mit Trage": "Werkzeug für technische Arbeiten"};
 const PHOTOS=[
  {src:'img/gr1-drehfach-vorne.jpg',room:'G1',fach:'Drehfach oben vorne und Tiefraum'},
  {src:'img/gr1-drehfach-vorne-links.jpg',room:'G1',fach:'Drehfach oben vorne, linke Hälfte'},
@@ -365,6 +456,7 @@ const VEHICLE_PHOTOS=[
 const ROOM_NOTES={
  MR:`<b>Sicherheitsvorschrift Atemschutz</b> (Schild im Mannschaftsraum): Atemschutzgeräte nur bei langsamer Fahrt (etwa Schrittgeschwindigkeit) kurz vor der Einsatzstelle oder im Stillstand anlegen. Halterungen („Haltezangen“) nur im Stillstand entriegeln und Geräte nur im Stillstand entnehmen. Die Halterungen ersetzen keinen Sicherheitsgurt. Halterungen, Verriegelungen und Gurte regelmäßig und nach jeder Verwendung kontrollieren.`
 };
+const NOT_IN_CAR=[['Wärmebildkamera','hängt im Feuerwehrhaus an der Mauer neben dem Tank'],['Handfunksprechgerät','nur die Halterung ist vorne beim Gruppenkommandanten']];
 const QPHOTOS=PHOTOS.filter(p=>!p.noquiz);
 
 const STORE_STATS='aple_tlfa_stats_v2';
@@ -538,30 +630,47 @@ document.getElementById('nav').addEventListener('click',e=>{const b=e.target.clo
 function render(){({start:vStart,drill:vDrillStart,quiz:vQuizStart,learn:vLearn,list:vList})[VIEW]()}
 const roundLen=()=>ROUND||ITEMS.length;
 
+const ICON={
+ drill:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/></svg>',
+ quiz:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>',
+ learn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg>',
+ list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>'};
+const GO='<svg class="go" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>';
+const wozuHTML=n=>WOZU[n]?`<span class="wozu">${esc(WOZU[n])}</span>`:'';
 function vStart(){
   let r=0,f=0;Object.values(STATS).forEach(s=>{r+=s.r;f+=s.f});
+  const seen=ITEMS.filter(i=>STATS[i.name]&&STATS[i.name].r>0).length;
   const weak=ITEMS.map(i=>({i,s:STATS[i.name]})).filter(x=>x.s&&x.s.f>0&&x.s.f>x.s.r*.5).sort((a,b)=>(b.s.f-b.s.r)-(a.s.f-a.s.r)).slice(0,6);
+  const mode=(v,t,d)=>`<button class="mode" data-go="${v}"><span class="ic">${ICON[v]}</span><span><b>${t}</b><span class="muted small">${d}</span></span>${GO}</button>`;
   app.innerHTML=`
-  <div class="panel"><h2>Servus!</h2>
-   <p class="muted" style="margin:0 0 12px">Übe, wo im TLFA welches Gerät liegt. Was du falsch hast, kommt öfter dran.</p>
-   <div class="row"><span class="small muted">Fragen pro Runde:</span>
+  <div class="panel hello"><div><div class="eyebrow">Gerätekunde · TLFA 3000</div><h2 style="margin:0 0 2px">Servus!</h2>
+   <p class="muted" style="margin:0">Übe, wo welches Gerät liegt. Was du falsch hast, kommt öfter dran.</p></div>
+   <div><div class="small muted" style="margin-bottom:4px">Fragen pro Runde</div>
     <div class="seg" id="seg">${[10,20,0].map(n=>`<button data-n="${n}" class="${ROUND===n?'on':''}">${n||'Alle'}</button>`).join('')}</div></div>
   </div>
   <div class="grid">
-   <button class="mode" data-go="drill"><b>Zuordnen</b><span class="muted small">Gerät in den richtigen Geräteraum ziehen</span></button>
-   <button class="mode" data-go="quiz"><b>Quiz</b><span class="muted small">Wo liegt …? · Was liegt in …? · Welches Fach? · Fotos</span></button>
-   <button class="mode" data-go="learn"><b>Lernen</b><span class="muted small">Fahrzeug durchklicken, Fotos und Beladung ansehen</span></button>
+   ${mode('drill','Zuordnen','Gerät in den richtigen Geräteraum ziehen')}
+   ${mode('quiz','Quiz','Wo liegt …? · Was liegt in …? · Fotos')}
+   ${mode('learn','Lernen','Fahrzeug durchklicken, Fotos ansehen')}
+   ${mode('list','Beladeliste','Alle Geräte mit Fach und Wozu')}
   </div>
-  <div class="panel" style="margin-top:14px"><h3>Unser Fahrzeug</h3>
-   <p class="small muted" style="margin:0 0 8px">TLFA 3000/200 · MAN LE 14.280 · Aufbau Rosenbauer AT2 · Betriebsfeuerwehr +GF+ u voestalpine Traisen</p>
-   <div class="photos">${VEHICLE_PHOTOS.map(p=>`<figure><img src="${p.src}" alt="${esc(p.cap)}" loading="lazy"><figcaption>${esc(p.cap)}</figcaption></figure>`).join('')}</div></div>
+  <div class="panel exam" style="margin-top:14px"><div class="eyebrow">So läuft die Gerätekunde · Bestimmungen S. 15</div>
+   <ol class="small" style="margin:6px 0 0;padding-left:20px">
+    <li>Jeder Teilnehmer bekommt <b>zwei Geräte</b>.</li>
+    <li>Bei <b>geschlossenen Geräteräumen</b> mit einem <b>Handzeichen</b> zeigen, wo es liegt.</li>
+    <li><b>Funktion und Verwendungszweck</b> erklären – das grüne „Wozu“ hier im Trainer.</li>
+    <li><b>Kein zweiter Versuch.</b></li></ol></div>
   <div class="panel"><h3>Dein Stand</h3>
-   <div class="stat"><div><b>${ITEMS.length}</b><span class="small muted">Geräte</span></div>
+   <div class="stat"><div><b>${seen}<span class="small muted" style="font-family:Barlow"> / ${ITEMS.length}</span></b><span class="small muted">gekonnt</span></div>
    <div><b>${r+f}</b><span class="small muted">Antworten</span></div>
    <div><b>${r+f?Math.round(r/(r+f)*100)+' %':'–'}</b><span class="small muted">richtig</span></div></div>
-   ${weak.length?`<h3 style="margin-top:14px">Noch üben</h3><ul class="weak small">${weak.map(x=>`<li><b>${esc(x.i.name)}</b> → ${locHTML(x.i)}</li>`).join('')}</ul>`:''}
+   <div class="meter"><i style="width:${Math.round(seen/ITEMS.length*100)}%"></i></div>
+   ${weak.length?`<h3 style="margin-top:14px">Noch üben</h3><table>${weak.map(x=>`<tr><td><b>${esc(x.i.name)}</b></td><td>${locHTML(x.i)}</td><td class="wocell">${itemBtn(x.i)}</td></tr>`).join('')}</table>`:''}
    ${r+f?`<button class="btn ghostbtn" id="rs">Statistik zurücksetzen</button>`:''}
-  </div>`;
+  </div>
+  <div class="panel"><h3>Unser Fahrzeug</h3>
+   <p class="small muted" style="margin:0 0 10px">TLFA 3000/200 · MAN LE 14.280 · Aufbau Rosenbauer AT2 · Betriebsfeuerwehr +GF+ u voestalpine Traisen</p>
+   <div class="photos">${VEHICLE_PHOTOS.map(p=>`<figure><img src="${p.src}" alt="${esc(p.cap)}" loading="lazy"><figcaption>${esc(p.cap)}</figcaption></figure>`).join('')}</div></div>`;
   app.querySelectorAll('.photos img').forEach(img=>img.onclick=()=>openLight(img.src));
   app.querySelector('#seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;ROUND=+b.dataset.n;vStart()};
   app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>setView(b.dataset.go));
@@ -608,9 +717,9 @@ function drillAnswer(room){
   const mark=(r,c)=>zonesOf(r).forEach(e=>e.classList.add(c));
   const fb=app.querySelector('#fb');
   const where=posHTML(showLoc(it,ok?room:null));
-  if(ok){D.score++;mark(room,'ok');fb.className='fb show ok';fb.innerHTML=`<span>✔ Richtig: ${locHTML(it)}</span><button class="btn" id="nx">Weiter</button>${where}`}
+  if(ok){D.score++;mark(room,'ok');fb.className='fb show ok';fb.innerHTML=`<span>✔ Richtig: ${locHTML(it)}${wozuHTML(it.name)}</span><button class="btn" id="nx">Weiter</button>${where}`}
   else{D.wrong.push(it);mark(room,'bad');it.rooms.forEach(r=>mark(r,'reveal'));
-    fb.className='fb show bad';fb.innerHTML=`<span>✘ Falsch – richtig ist ${locHTML(it)}</span><button class="btn" id="nx">Weiter</button>${where}`;}
+    fb.className='fb show bad';fb.innerHTML=`<span>✘ Falsch – richtig ist ${locHTML(it)}${wozuHTML(it.name)}</span><button class="btn" id="nx">Weiter</button>${where}`;}
   const nx=fb.querySelector('#nx');nx.onclick=()=>{D.i++;vDrill()};nx.focus({preventScroll:true});
   fb.querySelectorAll('.posbox').forEach(b=>b.onclick=()=>openPos(showLoc(it,ok?room:null)));
 }
@@ -655,7 +764,7 @@ function vQuiz(){
     if(ok)Q.score++;else if(c.it)Q.wrong.push(c.it);
     const fb=app.querySelector('#fb');
     const l=c.it?showLoc(c.it,c.r):null;
-    fb.className='fb show '+(ok?'ok':'bad');fb.innerHTML=`<span>${ok?'✔':'✘'} ${c.explain}</span><button class="btn" id="nx">Weiter</button>${posHTML(l)}`;
+    fb.className='fb show '+(ok?'ok':'bad');fb.innerHTML=`<span>${ok?'✔':'✘'} ${c.explain}${c.it?wozuHTML(c.it.name):''}</span><button class="btn" id="nx">Weiter</button>${posHTML(l)}`;
     const nx=fb.querySelector('#nx');nx.onclick=()=>{Q.i++;vQuiz()};nx.focus({preventScroll:true});
     fb.querySelectorAll('.posbox').forEach(b=>b.onclick=()=>openPos(l));
     fb.scrollIntoView({block:'nearest',behavior:'smooth'});
@@ -664,10 +773,10 @@ function vQuiz(){
 function vResult(S,again){
   const n=S.q.length,p=Math.round(S.score/n*100);
   const wr=[...new Map(S.wrong.map(i=>[i.name,i])).values()];
-  app.innerHTML=`<div class="panel"><h2>Runde fertig</h2>
+  app.innerHTML=`<div class="panel"><div class="eyebrow">${again==='drill'?'Zuordnen':'Quiz'}</div><h2>Runde fertig</h2>
    <div class="result-big">${S.score} / ${n}</div><div class="muted">${p} % richtig${p===100?' – sauber!':p>=80?' – gut dabei!':' – dranbleiben!'}</div>
    ${wr.length?`<h3 style="margin-top:16px">Das solltest du dir noch anschauen</h3>
-   <table><tr><th>Gerät</th><th>Wo</th><th></th></tr>${wr.map(i=>`<tr><td>${esc(i.name)}</td><td>${locHTML(i)}</td><td>${itemBtn(i)}</td></tr>`).join('')}</table>`:''}
+   <table>${wr.map(i=>`<tr><td><b>${esc(i.name)}</b>${wozuHTML(i.name)}</td><td>${locHTML(i)}</td><td class="wocell">${itemBtn(i)}</td></tr>`).join('')}</table>`:''}
    <div class="row" style="margin-top:16px"><button class="btn" id="ag">Neue Runde</button><button class="btn sec" id="hm">Zum Start</button></div></div>`;
   app.querySelector('#ag').onclick=()=>again==='drill'?vDrillStart():vQuizStart();
   app.querySelector('#hm').onclick=()=>setView('start');
@@ -690,7 +799,7 @@ function roomTable(r,filter){
   const rows=ROWS.filter(x=>x.room===r&&(!filter||filter(x)));if(!rows.length)return '';
   const groups=[...new Set(rows.map(x=>x.fach))];
   const head=!(groups.length===1&&!groups[0]);
-  return groups.map(g=>`${head?`<div class="fachh">${esc(g||'allgemein')}</div>`:''}<table>${rows.filter(x=>x.fach===g).map(x=>`<tr><td><b>${esc(x.name)}</b></td><td class="muted" style="width:40%">${esc(x.hint)}</td><td class="wocell">${posBtn(x)}</td></tr>`).join('')}</table>`).join('');
+  return groups.map(g=>`${head?`<div class="fachh">${esc(g||'allgemein')}</div>`:''}<table>${rows.filter(x=>x.fach===g).map(x=>`<tr><td><b>${esc(x.name)}</b>${wozuHTML(x.name)}${x.hint?`<span class="hint-m">${esc(x.hint)}</span>`:''}</td><td class="muted hint-d" style="width:40%">${esc(x.hint)}</td><td class="wocell">${posBtn(x)}</td></tr>`).join('')}</table>`).join('');
 }
 function roomPanel(){
   app.querySelectorAll('.zone').forEach(z=>z.classList.toggle('sel',z.dataset.room===SEL));
@@ -711,9 +820,10 @@ function openLight(src){const d=document.createElement('div');d.className='light
 function vList(){
   const open=LAYOUT.filter(r=>!ROWS.some(x=>x.room===r));
   app.innerHTML=`<div class="panel"><h2>Beladeliste</h2>
-   <p class="small muted" style="margin-top:0">${ROWS.length} Positionen · Stand: ${esc(LIST_STAND)}.${open.length?' Noch nicht erfasst: '+open.map(roomShort).join(', ')+'.':''}</p>
+   <p class="small muted" style="margin-top:0">${ITEMS.length} Geräte · ${ROWS.length} Positionen · ${esc(LIST_STAND)}.${open.length?' Noch nicht erfasst: '+open.map(roomShort).join(', ')+'.':''}</p>
    <input type="search" id="s" placeholder="Gerät suchen …" style="margin-bottom:6px">
-   <div id="lt"></div></div>`;
+   <div id="lt"></div></div>
+  <div class="panel"><h3>Auf der Prüfungskarte, aber nicht im Fahrzeug</h3><ul class="offcar small">${NOT_IN_CAR.map(x=>`<li><b>${esc(x[0])}</b> – ${esc(x[1])}${wozuHTML(x[0])}</li>`).join('')}</ul></div>`;
   const s=app.querySelector('#s'),lt=app.querySelector('#lt');
   const draw=()=>{const t=s.value.trim().toLowerCase();const f=t?x=>(x.name+' '+x.hint).toLowerCase().includes(t):null;
     lt.innerHTML=roomsWithData().map(r=>{const h=roomTable(r,f);return h?`<h3 style="margin-top:16px">${esc(roomLabel(r))}</h3>${h}`:''}).join('')||'<span class="muted small">Nichts gefunden.</span>'};

@@ -17,11 +17,18 @@ Online über **GitHub Pages**: https://l33tjt1337.github.io/aple-trainer/
 | `fw/feuerwehr2/` | Platzhalter für die zweite Feuerwehr |
 | `downloads/<feuerwehr>/` | PDFs zum Herunterladen |
 | `logos/` | voestalpine.svg, gf.svg, btf-traisen.png |
+| `fonts/` | Barlow + Barlow Condensed (woff2, lokal – keine Google-Fonts-Verbindung wegen DSGVO) |
+| `manifest.webmanifest`, `icon-*.png` | „Als App aufs Handy“ (Home-Bildschirm-Symbol) |
+| `fw/traisen/hero.jpg` | Titelbild auf der Startseite nach der Anmeldung |
 
 ## Neue Feuerwehr
 1. In `index.html` einen Eintrag in `FEUERWEHREN` anlegen (`id`, `name`, `fahrzeug`, `code`, `trainer`, `downloads`).
 2. `code` = SHA-256 vom Zugangscode in GROSSBUCHSTABEN.
 3. Trainer nach `fw/<id>/` kopieren, Gate-Zeile oben auf `<id>` ändern, `DATA`/`PHOTOS`/Fotos ersetzen.
+
+## Daten Traisen
+- `DATA` und `WOZU` im Trainer werden in der Claude-Arbeitsumgebung mit `gen_app.py` aus `data_voll.txt` + `pdf/cards.py` erzeugt – nicht von Hand doppelt pflegen.
+- Prüfungskarten-Namen links, Name im Fahrzeug steht im Hinweis.
 
 ## Wichtig
 - localStorage: `btf_feuerwehr` (Anmeldung), `aple_tlfa_stats_v2` (Lernstand Traisen) – nicht umbenennen.
