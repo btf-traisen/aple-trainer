@@ -31,5 +31,6 @@ Online über **GitHub Pages**: https://l33tjt1337.github.io/aple-trainer/
 - Prüfungskarten-Namen links, Name im Fahrzeug steht im Hinweis.
 
 ## Wichtig
-- localStorage: `btf_feuerwehr` (Anmeldung), `aple_tlfa_stats_v2` (Lernstand Traisen) – nicht umbenennen.
+- Anmeldung: `sessionStorage` `btf_feuerwehr` – gilt nur, solange Tab/App offen ist; bei jedem Öffnen Feuerwehr + Code neu eingeben (so gewünscht).
+- Lernstand: `localStorage` `aple_tlfa_stats_v2` (Traisen) – nicht umbenennen.
 - Offen: mit dem Kommando klären, ob Firmenlogos, Fotos und PDFs öffentlich online dürfen.

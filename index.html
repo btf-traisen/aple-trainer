@@ -198,7 +198,11 @@ const FEUERWEHREN = [
 /* ==========================================================
    2. Hilfsfunktionen
    ========================================================== */
-const LS = { get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}, del(k){try{localStorage.removeItem(k)}catch(e){}} };
+const LS = { get(k){try{return localStorage.getItem(k)}catch(e){return null}} };
+/* Anmeldung gilt nur, solange der Browser-Tab bzw. die App offen ist (sessionStorage).
+   Beim nächsten Öffnen muss man Feuerwehr + Code wieder eingeben. */
+const SS = { get(k){try{return sessionStorage.getItem(k)}catch(e){return null}}, set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}, del(k){try{sessionStorage.removeItem(k)}catch(e){}} };
+try{localStorage.removeItem('btf_feuerwehr')}catch(e){} /* alte, dauerhafte Anmeldung entfernen */
 const KEY = 'btf_feuerwehr';
 const app = document.getElementById('app');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -250,7 +254,7 @@ function zeigeAnmeldung(){
   const inp = document.getElementById('code'), err = document.getElementById('err');
   const pruefen = async () => {
     const f = FEUERWEHREN.find(x => x.id === gewaehlt);
-    if (await sha256(inp.value.trim().toUpperCase()) === f.code) { LS.set(KEY, f.id); zeigeFeuerwehr(f); window.scrollTo(0,0); }
+    if (await sha256(inp.value.trim().toUpperCase()) === f.code) { SS.set(KEY, f.id); zeigeFeuerwehr(f); window.scrollTo(0,0); }
     else { err.style.display = 'block'; inp.classList.remove('shake'); void inp.offsetWidth; inp.classList.add('shake'); inp.select(); }
   };
   document.getElementById('los').onclick = pruefen;
@@ -273,7 +277,7 @@ function zeigeFeuerwehr(f){
   <section class="hero" style="${f.bild ? `background-image:url('${f.bild}')` : ''}">
    <div class="in">
     <div><span class="chip">Angemeldet</span><h2 class="cond">${esc(f.name)}</h2><div class="veh">${esc(f.fahrzeug)}</div></div>
-    <button class="btn sec" id="wechsel">Feuerwehr wechseln</button>
+    <button class="btn sec" id="wechsel">Abmelden</button>
    </div>
   </section>
   ${f.trainer ? `<a class="cta" href="${f.trainer}"><span class="ic">${SVG.play}</span><span><b>APLE-Trainer starten</b>Zuordnen, Quiz und Lernen mit Fotos von unserem Fahrzeug</span>${SVG.go}</a>`
@@ -292,16 +296,16 @@ function zeigeFeuerwehr(f){
    <ul class="tips small">
     <li><b>iPhone (Safari):</b> unten auf <i>Teilen</i> tippen → <i>Zum Home-Bildschirm</i>.</li>
     <li><b>Android (Chrome):</b> oben rechts auf <i>⋮</i> → <i>App installieren</i> bzw. <i>Zum Startbildschirm hinzufügen</i>.</li>
-    <li>Dein Lernstand bleibt auf deinem Handy gespeichert.</li>
+    <li>Dein Lernstand bleibt auf deinem Handy gespeichert. Den Code gibst du bei jedem Öffnen neu ein.</li>
    </ul>
   </div>`;
-  document.getElementById('wechsel').onclick = () => { LS.del(KEY); zeigeAnmeldung(); };
+  document.getElementById('wechsel').onclick = () => { SS.del(KEY); zeigeAnmeldung(); window.scrollTo(0,0); };
 }
 
 /* ==========================================================
    5. Start
    ========================================================== */
-const gemerkt = FEUERWEHREN.find(f => f.id === LS.get(KEY));
+const gemerkt = FEUERWEHREN.find(f => f.id === SS.get(KEY));
 gemerkt ? zeigeFeuerwehr(gemerkt) : zeigeAnmeldung();
 </script>
 </body>
