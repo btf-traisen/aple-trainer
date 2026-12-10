@@ -170,12 +170,17 @@ const FEUERWEHREN = [
     id: 'traisen',
     name: 'Betriebsfeuerwehr +GF+ u voestalpine Traisen',
     kurz: 'BTF Traisen',
-    fahrzeug: 'TLFA 3000/200 · MAN LE 14.280 · Rosenbauer AT2',
+    fahrzeug: 'TLFA 3000/200 und LF',
     code: 'cdc8d01a6ab341278ee6ff93d8c004b649197d74da145b63c10f93d442553239',
     bild: 'fw/traisen/hero.jpg',
     trainer: 'fw/traisen/',
     statsKey: 'aple_tlfa_stats_v2',
     geraete: 82,
+    /* Mehrere Fahrzeuge: jedes hat seinen eigenen Trainer und Lernstand */
+    fahrzeuge: [
+      { name: 'TLFA 3000/200', info: 'Tanklöschfahrzeug · MAN LE 14.280 · Rosenbauer AT2', trainer: 'fw/traisen/', statsKey: 'aple_tlfa_stats_v2', geraete: 82 },
+      { name: 'LF', info: 'Löschfahrzeug · Rosenbauer · erster Stand, wird noch ergänzt', trainer: 'fw/traisen/lf/', statsKey: 'aple_lf_stats_v1', geraete: 24 }
+    ],
     downloads: [
       { titel: 'Gerätekunde-Lernhilfe TLFA 3000', info: 'Alle Geräte der Prüfungskarten: wo sie liegen, wozu man sie braucht, beschriftete Fotos', meta: 'PDF · 16 Seiten · 3 MB', datei: 'downloads/traisen/TLFA_Geraetekunde_Lernhilfe.pdf' },
       { titel: 'Anleitung Atemschutztruppführer', info: 'Ablauf Schritt für Schritt, Kommandos, Knoten und Aufziehen mittels Leine – mit Seitenangaben zu den Bestimmungen', meta: 'PDF · 11 Seiten · 1,5 MB', datei: 'downloads/traisen/APLE_Atemschutztruppfuehrer_Anleitung.pdf' },
@@ -271,6 +276,14 @@ function lernstand(f){
   Object.values(st).forEach(s => { r += s.r || 0; n += (s.r || 0) + (s.f || 0); if (s.r > 0) gekonnt++; });
   return { r, n, gekonnt };
 }
+function standHTML(v){
+  const s = lernstand(v), pct = v.geraete ? Math.min(100, Math.round(s.gekonnt / v.geraete * 100)) : 0;
+  return `<div class="eyebrow" style="margin-top:10px">${esc(v.name)}</div>
+     <div class="stats"><div><b>${s.gekonnt}<span class="small muted" style="font-family:Barlow"> / ${v.geraete}</span></b><span class="small muted">gekonnt</span></div>
+     <div><b>${s.n}</b><span class="small muted">Antworten</span></div>
+     <div><b>${s.n ? Math.round(s.r / s.n * 100) + ' %' : '–'}</b><span class="small muted">richtig</span></div></div>
+     <div class="meter"><i style="width:${pct}%"></i></div>`;
+}
 function zeigeFeuerwehr(f){
   const s = f.statsKey ? lernstand(f) : null;
   const pct = s && f.geraete ? Math.min(100, Math.round(s.gekonnt / f.geraete * 100)) : 0;
@@ -281,10 +294,12 @@ function zeigeFeuerwehr(f){
     <button class="btn sec" id="wechsel">Abmelden</button>
    </div>
   </section>
-  ${f.trainer ? `<a class="cta" href="${f.trainer}"><span class="ic">${SVG.play}</span><span><b>APLE-Trainer starten</b>Zuordnen, Quiz und Lernen mit Fotos von unserem Fahrzeug</span>${SVG.go}</a>`
+  ${f.fahrzeuge ? f.fahrzeuge.map(v => `<a class="cta" href="${v.trainer}"><span class="ic">${SVG.play}</span><span><b>Trainer ${esc(v.name)}</b>${esc(v.info)}</span>${SVG.go}</a>`).join('')
+   : f.trainer ? `<a class="cta" href="${f.trainer}"><span class="ic">${SVG.play}</span><span><b>APLE-Trainer starten</b>Zuordnen, Quiz und Lernen mit Fotos von unserem Fahrzeug</span>${SVG.go}</a>`
               : `<div class="panel"><h2>Trainer folgt</h2><div class="muted">Sobald Fotos und Beladeplan von diesem Fahrzeug da sind, kommt der Trainer hier hin.</div></div>`}
   <div class="two">
-   ${s ? `<div class="panel"><div class="eyebrow">Dein Lernstand</div><h2>${s.n ? (pct >= 90 ? 'Fast prüfungsreif!' : pct >= 50 ? 'Gut unterwegs' : 'Dranbleiben') : 'Noch nicht gestartet'}</h2>
+   ${f.fahrzeuge ? `<div class="panel"><div class="eyebrow">Dein Lernstand</div><h2>Pro Fahrzeug</h2>${f.fahrzeuge.map(standHTML).join('')}</div>`
+   : s ? `<div class="panel"><div class="eyebrow">Dein Lernstand</div><h2>${s.n ? (pct >= 90 ? 'Fast prüfungsreif!' : pct >= 50 ? 'Gut unterwegs' : 'Dranbleiben') : 'Noch nicht gestartet'}</h2>
      <div class="stats"><div><b>${s.gekonnt}<span class="small muted" style="font-family:Barlow"> / ${f.geraete}</span></b><span class="small muted">gekonnt</span></div>
      <div><b>${s.n}</b><span class="small muted">Antworten</span></div>
      <div><b>${s.n ? Math.round(s.r / s.n * 100) + ' %' : '–'}</b><span class="small muted">richtig</span></div></div>

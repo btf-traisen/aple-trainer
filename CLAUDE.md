@@ -14,6 +14,7 @@ Online über **GitHub Pages**: https://l33tjt1337.github.io/aple-trainer/
 |---|---|
 | `index.html` | Startseite: Feuerwehr wählen, Code, dann Trainer-Link + Downloads. Feuerwehren in `FEUERWEHREN` (Abschnitt 1 im Script). |
 | `fw/traisen/index.html` | Trainer TLFA 3000 AT2 (BTF Traisen), Daten in `const DATA` und `PHOTOS`, Fotos in `fw/traisen/img/`. Leitet zur Startseite, wenn nicht als `traisen` angemeldet. |
+| `fw/traisen/lf/index.html` | Trainer LF (BTF Traisen), eigener Lernstand `aple_lf_stats_v1`, Fotos in `fw/traisen/lf/img/`. Erster Stand 10.12.2026: nur Fahrerseite (Raum `GL`) + Mannschaftsraum-Sitzkiste; Beifahrerseite (`GR`), Heck, Dach fehlen noch. |
 | `fw/feuerwehr2/` | Platzhalter für die zweite Feuerwehr |
 | `downloads/<feuerwehr>/` | PDFs zum Herunterladen |
 | `logos/` | voestalpine.svg, gf.svg, btf-traisen.png |
@@ -25,6 +26,9 @@ Online über **GitHub Pages**: https://l33tjt1337.github.io/aple-trainer/
 1. In `index.html` einen Eintrag in `FEUERWEHREN` anlegen (`id`, `name`, `fahrzeug`, `code`, `trainer`, `downloads`).
 2. `code` = SHA-256 vom Zugangscode in GROSSBUCHSTABEN.
 3. Trainer nach `fw/<id>/` kopieren, Gate-Zeile oben auf `<id>` ändern, `DATA`/`PHOTOS`/Fotos ersetzen.
+
+## Mehrere Fahrzeuge
+- In `FEUERWEHREN` gibt es optional `fahrzeuge: [{name, info, trainer, statsKey, geraete}]` – dann zeigt die Startseite pro Fahrzeug einen Trainer-Button und einen eigenen Lernstand (Traisen: TLFA + LF).
 
 ## Daten Traisen
 - `DATA` und `WOZU` im Trainer werden in der Claude-Arbeitsumgebung mit `gen_app.py` aus `data_voll.txt` + `pdf/cards.py` erzeugt – nicht von Hand doppelt pflegen.

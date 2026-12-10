@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APLE-Trainer LF · BTF Traisen</title>
+<link rel="icon" href="../../../logos/btf-traisen.png">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<meta name="theme-color" content="#15171a">
+<style>
+/* ==========================================================
+   1. Schriften (lokal, keine Google-Verbindung)
+   ========================================================== */
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(../../../fonts/barlow-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(../../../fonts/barlow-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(../../../fonts/barlow-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Barlow;font-weight:700;font-display:swap;src:url(../../../fonts/barlow-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:600;font-display:swap;src:url(../../../fonts/barlow-condensed-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:700;font-display:swap;src:url(../../../fonts/barlow-condensed-latin-700-normal.woff2) format('woff2')}
+
+/* ==========================================================
+   2. Farben und Grundlagen
+   ========================================================== */
+:root{
+  --red:#c8102e; --red-d:#a00d25; --red-soft:#fdecee; --ink:#15171a; --ink-2:#23262b; --muted:#6a6e75; --line:#e4e2dc;
+  --bg:#efeee9; --card:#fff; --ok:#1f8a4c; --ok-bg:#e6f5ec; --bad:#b3261e; --bad-bg:#fcebe9;
+  --hl:#ffc627; --steel:#8e949b; --steel-d:#5f656c;
+  --sh:0 1px 2px rgba(21,23,26,.06),0 6px 22px rgba(21,23,26,.06);
+  --r:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Barlow,system-ui,sans-serif;font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+
+/* ==========================================================
+   3. Kopfbereich
+   ========================================================== */
+header{background:linear-gradient(180deg,#1d2024,var(--ink));color:#fff;padding:12px 16px 12px;border-bottom:3px solid var(--red)}
+.hrow{display:flex;align-items:center;gap:12px;max-width:980px;margin:0 auto}
+.back{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;text-decoration:none;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+.back:hover{background:rgba(255,255,255,.16)}
+.back svg{width:18px;height:18px}
+.hlogo{width:44px;height:44px;border-radius:50%;background:#fff;padding:2px;object-fit:contain;flex:none;box-shadow:0 0 0 2px rgba(255,255,255,.12)}
+h1{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.5rem;margin:0;letter-spacing:.4px;line-height:1.05;text-transform:uppercase}
+.sub{font-size:.82rem;color:#aeb2b9;letter-spacing:.2px}
+.hp{background:#fff;border-radius:8px;padding:5px 9px;display:flex;align-items:center;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.hp img{height:20px;width:auto;display:block}
+nav{display:flex;gap:4px;max-width:980px;margin:12px auto 0;overflow-x:auto;scrollbar-width:none;padding:3px;background:rgba(255,255,255,.06);border-radius:12px}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:1 0 auto;background:none;border:0;color:#c4c8ce;padding:8px 12px;font-weight:600;border-radius:9px;white-space:nowrap;transition:background .15s,color .15s}
+nav button:hover{color:#fff;background:rgba(255,255,255,.06)}
+nav button.on{color:#fff;background:var(--red);box-shadow:0 2px 8px rgba(200,16,46,.45)}
+
+/* ==========================================================
+   4. Inhalt, Karten, Knöpfe
+   ========================================================== */
+main{max-width:980px;margin:0 auto;padding:16px 16px 28px}
+.panel{background:var(--card);border-radius:var(--r);padding:18px;margin-bottom:14px;box-shadow:var(--sh)}
+h2{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.55rem;margin:0 0 8px;letter-spacing:.2px}
+h3{margin:0 0 6px;font-size:1.05rem}
+.eyebrow{font-size:.74rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--red);margin:0 0 4px}
+.muted{color:var(--muted)}
+.small{font-size:.875rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px}
+.mode{display:flex;align-items:center;gap:14px;text-align:left;background:var(--card);border:0;border-radius:var(--r);padding:16px;box-shadow:var(--sh);transition:transform .12s,box-shadow .12s}
+.mode:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(21,23,26,.06),0 12px 28px rgba(21,23,26,.1)}
+.mode .ic{flex:none;width:46px;height:46px;border-radius:12px;background:var(--red-soft);color:var(--red);display:grid;place-items:center}
+.mode .ic svg{width:24px;height:24px}
+.mode b{display:block;font-size:1.12rem;margin-bottom:1px}
+.mode .go{margin-left:auto;color:#b7bbc1;flex:none}
+.btn{background:var(--red);color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:700;letter-spacing:.2px;box-shadow:0 2px 6px rgba(200,16,46,.3)}
+.btn:hover{background:var(--red-d)}
+.btn.sec{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.sec:hover{border-color:var(--ink)}
+.btn.ghostbtn{background:none;color:var(--muted);border:0;padding:6px 0;text-decoration:underline;box-shadow:none;font-weight:500}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat div{background:#f6f5f1;border-radius:12px;padding:12px}
+.stat div b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:2rem;line-height:1}
+.meter{height:8px;border-radius:5px;background:#ecebe6;overflow:hidden;margin:12px 0 4px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--red),#e8475f);border-radius:5px}
+.seg{display:inline-flex;background:#f1f0ec;border-radius:10px;padding:3px;gap:2px}
+.seg button{background:none;border:0;padding:6px 14px;font-weight:700;color:var(--muted);border-radius:8px}
+.seg button.on{background:var(--ink);color:#fff}
+.wozu{display:block;color:var(--ok);font-size:.84rem;font-weight:500;margin-top:2px}
+.wozu::before{content:'Wozu: ';font-weight:700}
+td .wozu::before{content:''}
+.hello{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+
+/* Fahrzeug (SVG) */
+.sides{display:grid;gap:10px}
+.side-t{font-size:.8rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin:0 0 4px 2px}
+.veh svg{width:100%;height:auto;display:block;user-select:none;-webkit-user-select:none;overflow:visible}
+.veh .zone{cursor:pointer;outline:none!important;transform:none!important}
+.veh .zr{transition:fill .15s,stroke .1s;stroke-width:1.5}
+.veh .k-sh .zr{fill:url(#sl);stroke:#5b6066}
+.veh .k-cab .zr{fill:rgba(255,255,255,0);stroke:transparent}
+.veh .k-roof .zr{fill:#8e949b;stroke:#5f656c}
+.veh .k-heck .zr{fill:#5f656c;stroke:#3f444a}
+.veh text{font-family:'Barlow Condensed',sans-serif;font-weight:700;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke-linejoin:round}
+.veh text.zc{font-family:Barlow,sans-serif;font-weight:600}
+.veh .k-sh text{fill:#1c1e22;stroke:rgba(255,255,255,.9);stroke-width:3}
+.veh .k-roof text,.veh .k-heck text{fill:#fff;stroke:rgba(0,0,0,.35);stroke-width:2.5}
+.veh .k-cab text{fill:#1c1e22;stroke:rgba(255,255,255,.8);stroke-width:2.5}
+.veh .lett text{font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.2px;stroke:none}
+.veh text.rb{fill:#c8102e;stroke:none;font-family:Barlow,sans-serif;font-weight:700;letter-spacing:-.3px}
+.veh .zone:hover .zr{stroke:rgba(255,198,39,.9);stroke-width:3}
+.veh .zone.hover .zr,.veh .zone.sel .zr{stroke:var(--hl);stroke-width:4.5}
+.veh .zone.ok .zr{fill:var(--ok);fill-opacity:.92;stroke:var(--ok)}
+.veh .zone.bad .zr{fill:#3a3c40;fill-opacity:.92;stroke:var(--bad);stroke-width:4.5}
+.veh .zone.ok text,.veh .zone.bad text{fill:#fff;stroke:none}
+.veh .zone.reveal .zr{fill:#bfe6cf;fill-opacity:.95;stroke:var(--ok);stroke-width:5;animation:pulse2 1s ease-in-out 2}
+.veh .zone.reveal text{fill:var(--ok);stroke:#fff}
+@keyframes pulse2{50%{stroke-opacity:.1}}
+.zone{cursor:pointer}
+.extra{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.extra .zone{background:var(--steel-d);color:#fff;border-radius:6px;padding:10px 14px;min-width:70px;text-align:center;outline:3px solid transparent}
+.extra .zone.ok{background:var(--ok)}.extra .zone.bad{background:#3a3c40;outline-color:var(--bad)}.extra .zone.reveal,.extra .zone.sel{outline-color:var(--hl)}
+.posw{margin:10px 0 0;flex-basis:100%}
+.posbox{position:relative;display:inline-block;max-width:100%;line-height:0;cursor:zoom-in}
+.posbox img{display:block;max-width:100%;max-height:280px;width:auto;height:auto;border-radius:8px}
+.posw figcaption{font-size:.82rem;color:var(--ink);margin-top:5px;line-height:1.35}
+.posw.big{margin:0;text-align:center}.posw.big .posbox{cursor:zoom-out}
+.posw.big .posbox img{max-height:82vh}
+.posw.big figcaption{color:#fff;font-size:.95rem;margin-top:8px}
+.pin{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:4px solid var(--hl);box-shadow:0 0 0 3px rgba(0,0,0,.6),inset 0 0 0 2px rgba(0,0,0,.45);animation:pin 1.3s ease-in-out infinite;pointer-events:none}
+.pin.area{margin:0;height:auto;aspect-ratio:1;transform:translate(-50%,-50%);border-style:dashed;border-width:4px}
+.posw.big .pin:not(.area){width:46px;height:46px;margin:-23px 0 0 -23px}
+@keyframes pin{50%{box-shadow:0 0 0 9px rgba(255,198,39,.45),0 0 0 3px rgba(0,0,0,.6)}}
+@media (prefers-reduced-motion:reduce){.pin{animation:none}}
+.wo{background:#fff;border:1.5px solid var(--ink);border-radius:6px;padding:3px 9px;font-weight:700;font-size:.82rem;white-space:nowrap}
+.wo:hover{background:var(--hl)}
+.wocell{width:1%;text-align:right}
+.note{background:#fff7d6;border-left:4px solid var(--hl);border-radius:8px;padding:10px 12px;margin-top:14px;font-size:.9rem}
+td{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+/* Spielkarte */
+.stage{position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0 10px}
+.prog{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-bottom:6px}
+.bar{height:5px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:10px}
+.bar i{display:block;height:100%;background:var(--red)}
+.dcard{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:12px;touch-action:none;cursor:grab;box-shadow:0 3px 0 var(--ink)}
+.dcard .grip{width:14px;flex:none;align-self:stretch;background:radial-gradient(circle,#999 1.6px,transparent 2px) 0 0/7px 7px}
+.dcard .nm{font-weight:700;font-size:1.15rem}
+.dcard.lifted{opacity:.35}
+.ghost{position:fixed;z-index:100;pointer-events:none;transform:rotate(-2deg);box-shadow:0 12px 24px rgba(0,0,0,.25);width:min(340px,80vw)}
+.fb{min-height:48px;margin-top:8px;border-radius:10px;padding:10px 14px;display:none}
+.fb.show{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.fb.ok{background:var(--ok-bg);color:var(--ok)}
+.fb.bad{background:var(--bad-bg);color:var(--bad)}
+.fb b{color:inherit}
+.hint{font-size:.85rem;color:var(--muted);margin-top:6px}
+
+/* Quiz */
+.q{font-size:1.25rem;font-weight:700;margin:4px 0 14px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:13px 14px;font-weight:600}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.opt.bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.opt:disabled{cursor:default}
+
+/* Listen */
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+td,th{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.tag{display:inline-block;background:var(--ink);color:#fff;border-radius:5px;padding:1px 7px;font-weight:700;font-size:.85rem}
+input[type=search]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:inherit}
+textarea{width:100%;min-height:300px;padding:10px;border:1px solid var(--line);border-radius:8px;font:13px/1.45 ui-monospace,Consolas,monospace;white-space:pre;tab-size:16}
+.msg{padding:10px 12px;border-radius:8px;margin-top:10px;display:none}
+.msg.show{display:block}
+.msg.ok{background:var(--ok-bg);color:var(--ok)}
+.msg.bad{background:var(--bad-bg);color:var(--bad)}
+.weak li{margin:3px 0}
+code{background:#eceae4;padding:1px 5px;border-radius:4px;font-size:.9em}
+.result-big{font-family:'Barlow Condensed',sans-serif;font-size:3rem;line-height:1;margin:4px 0}
+
+@media (max-width:560px){
+  main{padding:10px}
+  .q{font-size:1.1rem}
+}
+@media (min-width:900px){
+  .sides.two{grid-template-columns:1fr 1fr}
+}
+
+.qphoto{width:100%;max-height:360px;object-fit:contain;background:#222;border-radius:10px;margin-bottom:10px}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:4px 0 12px}
+.photos figure{margin:0}.photos img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;cursor:zoom-in;display:block}
+.photos figcaption{font-size:.78rem;color:var(--muted);margin-top:3px}
+.light{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:200;display:grid;place-items:center;cursor:zoom-out;padding:10px}
+.light img{max-width:100%;max-height:100%;border-radius:6px}
+.fachh{font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:.5px;color:var(--red);margin:12px 0 2px}
+
+/* ==========================================================
+   9. Feinschliff (überschreibt Grundstile weiter oben)
+   ========================================================== */
+.wo{background:#fff;border:1.5px solid var(--ink);border-radius:999px;padding:3px 11px;font-weight:700;font-size:.8rem;white-space:nowrap}
+.wo:hover{background:var(--hl);border-color:var(--hl)}
+.note{background:#fff8dc;border-left:4px solid var(--hl);border-radius:10px;padding:10px 12px;margin-top:14px;font-size:.9rem}
+.stage{background:linear-gradient(var(--bg) 85%,rgba(239,238,233,0));padding:8px 0 12px}
+.bar{height:6px;background:#e2e0da;border-radius:4px}
+.bar i{background:linear-gradient(90deg,var(--red),#e8475f);border-radius:4px;transition:width .3s}
+.dcard{border:0;border-radius:var(--r);box-shadow:0 0 0 2px var(--ink),0 6px 0 -1px var(--ink),0 10px 22px rgba(0,0,0,.12)}
+.dcard .nm{font-family:'Barlow Condensed',sans-serif;font-size:1.45rem;letter-spacing:.2px;line-height:1.1}
+.fb{border-radius:12px}
+.fb.ok{border:1px solid #bfe3cc}.fb.bad{border:1px solid #f2c4bf}
+.q{font-family:'Barlow Condensed',sans-serif;font-size:1.5rem;line-height:1.15;letter-spacing:.2px}
+.opt{border-radius:12px;padding:14px 16px;transition:border-color .12s,background .12s}
+.opt:hover:not(:disabled){border-color:var(--ink);background:#fafaf8}
+table{font-size:.94rem}
+td,th{padding:9px 6px;border-bottom:1px solid #efede8}
+tr:last-child td{border-bottom:0}
+.fachh{font-size:.74rem;letter-spacing:1px;margin:16px 0 2px}
+.photos{gap:10px}
+.photos img{border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.12);transition:transform .15s}
+.photos img:hover{transform:scale(1.02)}
+.light{background:rgba(10,11,13,.92);backdrop-filter:blur(3px)}
+.light img{border-radius:10px}
+.light::after{content:'✕';position:fixed;top:12px;right:16px;color:#fff;font-size:1.4rem;opacity:.8}
+.qphoto{border-radius:12px}
+.result-big{font-size:3.4rem;color:var(--red)}
+input[type=search]{border-radius:10px;padding:11px 14px;background:#f8f7f4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%236a6e75' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='m13 13 4 4'/%3E%3C/svg%3E") no-repeat 12px center;padding-left:38px}
+input[type=search]:focus{background-color:#fff;border-color:var(--ink);outline:0}
+.offcar{margin-top:6px}
+.offcar li{margin:4px 0}
+@media (max-width:560px){
+  header{padding:10px 12px 10px}
+  .hrow{gap:10px}
+  .hlogo{width:38px;height:38px}
+  h1{font-size:1.3rem}
+  .hp{display:none}
+  nav{margin-top:10px}
+  nav button{padding:8px 9px;font-size:.95rem}
+  main{padding:12px 10px 24px}
+  .panel{padding:14px;border-radius:12px}
+  .q{font-size:1.3rem}
+  .stat div{padding:10px}
+  .stat div b{font-size:1.6rem}
+}
+.exam{border-left:4px solid var(--red)}
+.exam li{margin:3px 0}
+.hint-m{display:none;color:var(--muted);font-size:.86rem;margin-top:2px}
+@media (max-width:560px){.hint-m{display:block}.hint-d{display:none}}
+</style>
+</head>
+<body>
+<script>/* Nur für BTF Traisen: sonst zurück zur Anmeldung */
+try{if(sessionStorage.getItem('btf_feuerwehr')!=='traisen')location.replace('../../../index.html')}catch(e){location.replace('../../../index.html')}</script>
+<header>
+  <div class="hrow">
+    <a class="back" href="../../../index.html" title="Zur Übersicht" aria-label="Zur Übersicht"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a>
+    <img class="hlogo" src="../../../logos/btf-traisen.png" alt="">
+    <div style="flex:1;min-width:0">
+      <h1>APLE-Trainer</h1>
+      <div class="sub">LF · BTF Traisen</div>
+    </div>
+    <span class="hp"><img src="../../../logos/voestalpine.svg" alt="voestalpine"></span>
+    <span class="hp"><img src="../../../logos/gf.svg" alt="+GF+"></span>
+  </div>
+  <nav id="nav">
+    <button data-v="start" class="on">Start</button>
+    <button data-v="drill">Zuordnen</button>
+    <button data-v="quiz">Quiz</button>
+    <button data-v="learn">Lernen</button>
+    <button data-v="list">Liste</button>
+  </nav>
+</header>
+<main id="app"></main>
+
+<script>
+/* ===== Beladung LF – BTF Traisen =====
+   Quelle: Fotos von der Geräteprüfung 09.12.2026 (Fahrerseite offen, Mannschaftsraum-Sitzkiste).
+   ERSTER STAND: Beifahrerseite, Heck und Dach fehlen noch – mit weiteren Fotos ergänzen.
+   Format: Gerät;Geräteraum;Fach;Hinweis;Foto x,y[,Radius] (Prozent im Foto) */
+const LIST_STAND='LF · erster Stand nach Fotos vom 09.12.2026 – Beifahrerseite, Heck und Dach folgen';
+const DATA = `Gerät;Geräteraum;Fach;Hinweis;Foto x,y
+Zahnstangenwinde;GL;Schwenkregal, mittleres Fach;blau, Fachschild „Winde 50 kN“ (Steel Jack 5 t);gl-schwenkregal 45,44 | aussen-links-offen 44,49
+Unterlagshölzer;GL;Schwenkregal, mittleres Fach;Fachschild „Hartholzunterlage“;gl-schwenkregal 78,48 | aussen-links-offen 41,49
+Löscheimer;GL;Schwenkregal, oberes Fach;Fachschild „Löscheimer“;gl-schwenkregal 48,12 | aussen-links-offen 42,38
+Arbeitsleine;GL;Schwenkregal, oberes Fach;Fachschild „Arbeitsleine“, in der grauen Box;gl-schwenkregal 78,18
+Schnür- und Bindeleinen;GL;Schwenkregal, oberes Fach;Fachschild „Schnürleine“, in der grauen Box;gl-schwenkregal 78,18
+Kraftstoffkanister;GL;Schwenkregal, oberes Fach;Fachschild „Öl+Benzinkanister für Rettungssäge“;gl-schwenkregal 29,20
+Stützkrümmer B;GL;Schwenkregal, oberes Fach und Armaturenfach;Fachschild „Stützkrümmer B“;gl-schwenkregal 19,20 | gl-armaturen 78,90
+Verteiler B-CBC;GL;Schwenkregal, unteres Fach;rot, mit Handrädern;aussen-links-offen 41,62
+Motorkettensäge;GL;Mitte, oberes Fach;orange Säge über den C-Schläuchen;gl-mitte 34,34 | aussen-links-offen 63,46
+Druckschlauch B;GL;Mitte oben;4 Stk. oben, 2 Stk. unten neben den C-Schläuchen;gl-mitte 62,25 | aussen-links-offen 78,40
+Druckschlauch C;GL;Mitte unten;3 Stk.;gl-mitte 31,62 | aussen-links-offen 64,58
+Schaumlöschausrüstung;GL;Pumpenbereich;Schaumrohr S2 (silber) und Zumischer Z2;gl-mitte 56,50 54,82 | aussen-links-offen 76,57
+Schaummittelbehälter;GL;Pumpenbereich, unten;4 gelbe Kanister 20 l;gl-mitte 72,82 | aussen-links-offen 85,70
+D-Saugschlauch für Zumischer;GL;Pumpenbereich;schwarzer Schlauch zwischen Zumischer und Kanistern;gl-mitte 61,73
+Standrohr;GL;Armaturenfach vorne unten;;gl-armaturen 22,32
+Übergangsstück A-B;GL;Armaturenfach vorne unten;Fachschild „Übergangsst. A-B“;gl-armaturen 70,48
+Kupplungsschlüssel ABC;GL;Armaturenfach vorne unten;Fachschild „Kupplungsschl. ABC“, daneben Kanalratten B und C;gl-armaturen 50,80
+Schutzkorb für Saugkorb A;GL;Armaturenfach;Drahtschutzkorb;gl-armaturen 82,22
+Reserve-Pressluftflaschensatz;MR;Sitzkiste;2 gelbe Flaschen, Fachschild „Reserveflasche“;mr-sitzkiste 55,66
+Not-Rettungsgeräte-Set;MR;Sitzkiste;Fachschild „Notrettungsset“, oranger Beutel;mr-sitzkiste 28,42
+Rettungsleine 30 m mit Beutel;MR;Sitzkiste;Fachschild „Rettungsleine“;mr-sitzkiste 47,81
+Feuerwehrgurt;MR;Sitzkiste;Fachschild „FW-Gurt“ – Gurte Nr. 4, 5, 6;mr-sitzkiste 47,87
+Pressluftatmer;MR;Sitzbank;Halterungen über der Sitzkiste;mr-sitzkiste 62,18
+Schiebleiter;DACH;;2-teilig, 8 m (JUST);aussen-links-offen 50,20
+`;
+
+const WOZU={"Zahnstangenwinde": "Lasten anheben oder wegdrücken (5 t), z. B. bei eingeklemmten Personen","Stützkrümmer B": "stützt die Leitung an Kanten (z. B. Fensterbrüstung), verhindert Knicken","Absperrband (Satz)": "Einsatzstelle absperren","Arbeitsleine": "Geräte aufziehen/ablassen, sichern – nicht für Personen","Arbeitsmesser": "Leinen, Gurte, Kleidung durchschneiden","Bindemittel": "ausgelaufenes Öl/Treibstoff aufsaugen","Bolzenschneider": "Ketten, Bolzen, Schlösser durchtrennen","Brechstange (Brecheisen)": "aufhebeln, anheben, aufbrechen","C-Hydroschild": "Wasserschild gegen Hitze und Rauch, schützt Trupp und Objekte","C-Mehrzweckstrahlrohr": "Löschrohr für C-Leitung, Voll- oder Sprühstrahl","D-Saugschlauch für Zumischer": "saugt Schaummittel aus dem Kanister zum Zumischer","Druckbegrenzungsventil B": "schützt die Leitung vor zu hohem Druck","Druckschlauch B": "Zubringer- und Versorgungsleitung (75 mm)","Druckschlauch C": "Angriffsleitung zum Strahlrohr (52 mm)","Einreißhaken (Feuerhaken)": "Glutnester aufreißen, Teile herausziehen (auch „Feuerhaken“)","Einweghandschuh": "Infektionsschutz bei Erster Hilfe","Fass-/Stichschaufel": "Schutt, Bindemittel, Erde schaufeln","Feuerwehraxt": "aufbrechen, Holz und Türen durchschlagen","Feuerwehrgurt": "Halten am Einsatzort, Leine einbinden","Hacke": "Holz hacken, Äste entfernen","Handfunksprechgerät": "Funk im Trupp und zum Gruppenkommandanten","Handsäge": "Holz und Äste sägen","Handscheinwerfer": "Ausleuchten, Ex-geschützt","HD-Kupplungsschlüssel": "HD-Kupplungen öffnen und schließen","HD-Schlauch": "Schnellangriff mit Hochdruck: kleiner Durchfluss, feine Tröpfchen, wenig Wasserschaden","Hebekissen": "Lasten anheben, z. B. Fahrzeug bei eingeklemmter Person","B-Mehrzweckstrahlrohr": "großes Löschrohr für B-Leitung","Hohlstrahlrohr C": "Löschrohr mit einstellbarer Menge, Voll- bis Sprühstrahl","Kamintürschlüssel": "Kamin-/Putztüren öffnen (Kaminbrand)","Kohlendioxidlöscher": "CO₂ – Elektro und Flüssigkeiten, keine Rückstände","Korbtrage": "Verletzte transportieren und retten","Kraftstoffkanister": "Treibstoff nachfüllen","Nasslöscher": "kleine Brände (Klasse A) mit Wasser löschen","Kupplungsschlüssel ABC": "Storz-Kupplungen A, B, C fest- und losmachen","Leinensatz für Saugschlauchleitung": "Saugleitung und Saugkorb sichern/hochziehen","Lichtfluter": "Einsatzstelle ausleuchten","Löschdecke": "kleine Brände ersticken, z. B. brennende Kleidung","Löscheimer": "Wasser transportieren, Kleinbrände löschen","Meldermappe (Einsatzleitermappe)": "Unterlagen und Pläne für den Einsatz (Einsatzleitermappe)","Motorkettensäge": "Bäume und Holz schneiden","Not-Rettungsgeräte-Set": "Notrettung eines Atemschutztrupps","Ölwehr-Grundausrüstung": "Öl binden und abdichten (Bindemittel, Gully-Ei, Dichtkissen)","Pressluftatmer": "umluftunabhängiger Atemschutz","Pulverlöscher": "Pulver – Klassen A, B, C","Radkeil": "Fahrzeug gegen Wegrollen sichern","Reserve-Pressluftflaschensatz": "Flaschen zum Tauschen beim Atemschutzeinsatz","Rettungsleine 30 m mit Beutel": "Personen retten und sichern","Rohrdichtkissen": "Rohre und Kanäle abdichten","Sammelstück 2B-A": "zwei B-Leitungen in eine A-Leitung (Saugseite)","Erste-Hilfe-Koffer": "Erste Hilfe an der Einsatzstelle (Erste-Hilfe-Koffer)","Saugkorb A mit Ventil": "Ansaugen aus offenem Gewässer, Ventil hält Wasser in der Leitung","Saugschlauch A": "Saugleitung zur Pumpe","Schäkel": "Seile und Ketten verbinden (Abschleppen, Heben)","Schaumlöschausrüstung": "Schaum erzeugen: Zumischer + Schaumrohr","Schaummittelbehälter": "Schaummittel für die Schaumerzeugung","Schiebleiter": "Steigen und Retten aus höheren Stockwerken","Schlauchbindensatz mit Tasche": "undichte Schläuche abdichten","Schlauchbrücke": "Schläuche vor Überfahren schützen","Schlauchhalter": "Schlauch an Leitern/Geländern befestigen","Schlauchträger": "Schläuche tragen und auslegen","Schnellangriffseinrichtung": "sofort Wasser abgeben ohne Leitung auszulegen","Schnür- und Bindeleinen": "binden, sichern, abschnüren","Schutzkorb für Saugkorb A": "hält Schmutz und Steine vom Saugkorb fern","Standrohr": "Wasser aus Unterflurhydrant entnehmen","Stativ": "Lichtfluter aufstellen","Steuerorgan für die Hebekissen": "Luft in die Hebekissen geben/ablassen","Straßenbesen": "Bindemittel und Splitter zusammenkehren","Stützkrümmer B": "stützt die Leitung an Kanten (z. B. Fensterbrüstung), verhindert Knicken","Trennschleifer": "Metall schneiden (Winkelschleifer)","Übergangsstück A-B": "A-Kupplung auf B-Kupplung verbinden","Übergangsstück B-C": "B-Kupplung auf C-Kupplung verbinden","Überflurhydrantenschlüssel (Hydrantenschlüssel)": "Überflurhydrant öffnen und schließen","Universal Brech- und Trennwerkzeug": "Kombiwerkzeug: hebeln, aufbrechen, Schlösser und Bleche trennen","Unterflurhydrantenschlüssel": "Unterflurhydrant öffnen (mit Standrohr)","Unterlagshölzer": "unterbauen, abstützen, Hebekissen unterlegen","Unterwasserpumpe": "Wasser auspumpen, z. B. Keller","Verlängerungskabel": "Strom zu Geräten bringen","Verteiler B-CBC": "teilt eine B-Leitung in zwei C- und eine B-Leitung","Kabeltrommel 400V": "Strom verteilen (Drehstrom)","Vollmaske (Atemluftmaske)": "Atemschutzmaske zum Pressluftatmer","Vorschlaghammer 5 kg": "Schlagen, Aufbrechen, Pflöcke einschlagen","Wärmebildkamera": "Personen und Glutnester durch Rauch finden","Warnzeichen „Feuerwehr“": "Einsatzstelle absichern","Wechselstromkabeltrommel 230 V": "Strom zu Geräten bringen (230 V)","Werkzeugsatz mit Trage": "Werkzeug für technische Arbeiten"};
+const PHOTOS=[
+ {src:'img/aussen-links-offen.jpg',room:'GL',fach:'Fahrerseite offen: Schwenkregal, Schläuche, Pumpe'},
+ {src:'img/gl-schwenkregal.jpg',room:'GL',fach:'Schwenkregal: Winde, Hartholz, Löscheimer'},
+ {src:'img/gl-mitte.jpg',room:'GL',fach:'Mitte: Schläuche, Säge, Schaum'},
+ {src:'img/gl-armaturen.jpg',room:'GL',fach:'Armaturenfach: Standrohr, Übergangsstück'},
+ {src:'img/mr-sitzkiste.jpg',room:'MR',fach:'Sitzkiste im Mannschaftsraum'},
+];
+const VEHICLE_PHOTOS=[
+ {src:'img/aussen-links-offen.jpg',cap:'Fahrerseite (links), Rollläden offen'},
+];
+const ROOM_NOTES={};
+const NOT_IN_CAR=[];
+const QPHOTOS=PHOTOS.filter(p=>!p.noquiz);
+
+const STORE_STATS='aple_lf_stats_v1';
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+
+const ROOM_LABEL={GL:'Geräteraum links (Fahrerseite)',GR:'Geräteraum rechts (Beifahrerseite)',G1:'Geräteraum 1 (links vorne)',G2:'Geräteraum 2 (rechts vorne)',G3:'Geräteraum 3 (links mitte)',G4:'Geräteraum 4 (rechts mitte)',G5:'Geräteraum 5 (links hinten)',G6:'Geräteraum 6 (rechts hinten)',FH:'Fahrerraum',MR:'Mannschaftsraum',DACH:'Dach',HECK:'Heck / Pumpenraum'};
+const roomLabel=r=>ROOM_LABEL[r]||r;
+const roomIn=r=>r==='DACH'?'am Dach':'im '+roomLabel(r);
+const roomShort=r=>/^G\d+$/.test(r)?'GR '+r.slice(1):({GL:'GR links',GR:'GR rechts',FH:'Fahrer',MR:'MR',DACH:'Dach',HECK:'Heck'})[r]||r;
+const DRIVER=['GL'], PASS=['GR'];
+const LAYOUT=['FH','MR',...DRIVER,...PASS,'DACH','HECK'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function normRoom(s){
+  const t=String(s||'').trim(); if(!t) return '';
+  const u=t.toUpperCase().replace(/[\s.\-]/g,'');
+  if(/^(G|GR|GERÄTERAUM)?\d+$/.test(u)) return 'G'+u.replace(/\D/g,'');
+  if(['HECK','P','PUMPENRAUM','PUMPE'].includes(u)) return 'HECK';
+  if(['DACH','D'].includes(u)) return 'DACH';
+  if(['MR','MANNSCHAFTSRAUM'].includes(u)) return 'MR';
+  if(['FH','FAHRERHAUS','FAHRERRAUM','FAHRER','KABINE'].includes(u)) return 'FH';
+  return t;
+}
+function parsePos(t){
+  t=String(t||'').split('|')[0].trim(); if(!t) return null;
+  const [f,...pts]=t.split(/\s+/);
+  const P=pts.map(q=>{const [x,y,r]=q.split(',').map(Number);return {x,y,r:r||0}}).filter(q=>isFinite(q.x)&&isFinite(q.y));
+  return P.length?{src:'img/'+f+'.jpg',pts:P}:null;
+}
+const ROWS=[];
+DATA.replace(/\r/g,'').split('\n').forEach((line,i)=>{
+  if(!line.trim()||i===0) return;
+  const c=line.split(';').map(x=>x.trim()); const room=normRoom(c[1]);
+  if(c[0]&&room) ROWS.push({name:c[0],room,fach:c[2]||'',hint:c[3]||'',pos:parsePos(c[4])});
+});
+/* gleiche Geräte in mehreren Räumen/Fächern zusammenfassen */
+const ITEMS=[]; {const m=new Map();ROWS.forEach(r=>{if(!m.has(r.name)){const it={name:r.name,locs:[]};m.set(r.name,it);ITEMS.push(it)}m.get(r.name).locs.push(r)})}
+ITEMS.forEach(it=>it.rooms=[...new Set(it.locs.map(l=>l.room))]);
+const inRoom=(it,r)=>it.rooms.includes(r);
+const roomsWithData=()=>LAYOUT.concat([...new Set(ROWS.map(r=>r.room))].filter(r=>!LAYOUT.includes(r))).filter(r=>ROWS.some(x=>x.room===r));
+const extraRooms=()=>[...new Set(ROWS.map(r=>r.room))].filter(r=>!LAYOUT.includes(r));
+const fachsOf=r=>[...new Set(ROWS.filter(x=>x.room===r).map(x=>x.fach).filter(Boolean))];
+function posHTML(l,big){
+  if(!l||!l.pos) return '';
+  const pins=l.pos.pts.map(q=>`<span class="pin${q.r?' area':''}" style="left:${q.x}%;top:${q.y}%${q.r?';width:'+q.r*2+'%':''}"></span>`).join('');
+  return `<figure class="posw${big?' big':''}"><div class="posbox"><img src="${l.pos.src}" alt="Position: ${esc(l.name)}">${pins}</div>
+   <figcaption><b>${esc(l.name)}</b> · ${esc(roomLabel(l.room))}${l.fach?' · '+esc(l.fach):''}${l.hint?' · '+esc(l.hint):''}</figcaption></figure>`;
+}
+/* Ort zum Zeigen: zuerst im gewählten Raum, dann irgendein Ort mit Foto */
+function showLoc(it,room){
+  const inR=it.locs.filter(l=>!room||l.room===room);
+  return inR.find(l=>l.pos)||it.locs.find(l=>l.pos)||null;
+}
+function locHTML(it){return it.locs.map(l=>`<b>${esc(roomShort(l.room))}</b>${l.fach?' · '+esc(l.fach):''}${l.hint?` <span class="small">(${esc(l.hint)})</span>`:''}`).join(' <span class="small">und</span> ')}
+
+/* ===== Statistik ===== */
+let STATS={}; try{STATS=JSON.parse(LS.get(STORE_STATS)||'{}')||{}}catch(e){STATS={}}
+function record(it,ok){const s=STATS[it.name]||(STATS[it.name]={r:0,f:0});ok?s.r++:s.f++;LS.set(STORE_STATS,JSON.stringify(STATS))}
+function weight(it){const s=STATS[it.name];if(!s)return 2;return Math.max(.4,1+s.f*2-s.r*.5)}
+function pickN(n){
+  const pool=ITEMS.slice(),out=[];
+  while(out.length<n&&pool.length){
+    const tot=pool.reduce((a,i)=>a+weight(i),0);let r=Math.random()*tot,j=0;
+    for(;j<pool.length;j++){r-=weight(pool[j]);if(r<=0)break}
+    out.push(pool.splice(Math.min(j,pool.length-1),1)[0]);
+  }
+  return out;
+}
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const rand=a=>a[Math.random()*a.length|0];
+
+/* ===== Fahrzeug: MAN LE 14.280 mit Rosenbauer-AT2-Aufbau =====
+   Gezeichnet nach den Außenfotos. Fahrerseite mit Front links, Beifahrerseite gespiegelt. */
+const VW=640, VH=262;
+const ZONES=[
+ {r:'FH',x:8,y:34,w:140,h:190,k:'cab',lx:92,ly:84},
+ {r:'MR',x:148,y:34,w:116,h:190,k:'cab',lx:215,ly:84},
+ {r:'DACH',x:266,y:2,w:336,h:26,k:'roof'},
+ {r:'GL',p:'GR',x:276,y:46,w:326,h:126,k:'sh'},
+ {r:'HECK',x:606,y:30,w:28,h:194,k:'heck'},
+];
+const WHEELS=[146,500];
+const DECO=`
+ <ellipse cx="322" cy="254" rx="312" ry="5" fill="rgba(0,0,0,.13)"/>
+ <rect x="262" y="30" width="346" height="194" rx="3" fill="#c8102e"/>
+ <rect x="262" y="30" width="346" height="15" fill="#efeee9"/>
+ <path d="M8,224 L8,74 Q8,34 48,34 L266,34 L266,224 Z" fill="#c8102e"/>
+ <path d="M22,44 Q28,34 48,34 L266,34 L266,43 Z" fill="#f4f3ee"/>
+ <rect x="44" y="25" width="90" height="10" rx="3" fill="#2f62d8"/>
+ <rect x="50" y="52" width="84" height="58" rx="6" fill="#cfe3ee" stroke="#1d1f22" stroke-width="3"/>
+ <rect x="176" y="52" width="80" height="58" rx="4" fill="#cfe3ee" stroke="#1d1f22" stroke-width="3"/>
+ <rect x="150" y="176" width="458" height="11" fill="#f4f3ee"/>
+ <rect x="8" y="176" width="104" height="48" rx="3" fill="#f4f3ee"/>
+ ${WHEELS.map(cx=>`<circle cx="${cx}" cy="226" r="31" fill="#1e2024"/>
+   <path d="M${cx-39},226 A39,39 0 0 1 ${cx+39},226" fill="none" stroke="#f4f3ee" stroke-width="9"/>
+   <circle cx="${cx}" cy="226" r="25" fill="#2b2d31"/><circle cx="${cx}" cy="226" r="14" fill="#a3a8ae"/>`).join('')}`;
+const SVG_DEFS=`<defs><pattern id="sl" width="8" height="7" patternUnits="userSpaceOnUse"><rect width="8" height="7" fill="#c9cdd2"/><rect y="5.4" width="8" height="1.6" fill="#a7acb2"/></pattern></defs>`;
+
+/* Beschriftung wie am echten Fahrzeug (nicht gespiegelt) */
+function letteringSVG(rev){
+  const X=x=>rev?VW-x:x;
+  return `<g class="lett" pointer-events="none">
+   <text x="${X(90)}" y="147" font-size="9.2" fill="#fff" textLength="84" lengthAdjust="spacingAndGlyphs">BETRIEBSFEUERWEHR</text>
+   <text x="${X(90)}" y="160" font-size="9.4" fill="#fff">+GF+ TRAISEN</text>
+   <text x="${X(206)}" y="134" fill="#fff" font-size="16">LF</text>
+  </g>`;
+}
+function zoneSVG(z,rev,counts){
+  const r=rev&&z.p?z.p:z.r, x=rev?VW-z.x-z.w:z.x, cx=z.lx!=null?(rev?VW-z.lx:z.lx):x+z.w/2;
+  const n=ROWS.filter(i=>i.room===r).length, cnt=counts?(n?n+' Pos.':'offen'):'';
+  let inner=`<rect class="zr" x="${x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="3" pointer-events="all"/>`, lab='';
+  if(z.k==='sh'){
+    const by=z.y+z.h-9;
+    inner+=`<rect x="${x+3}" y="${by}" width="${z.w-6}" height="4" rx="2" fill="#e7e9ec" stroke="#8d9298" stroke-width=".8"/>`+
+      [.2,.5,.8].filter((f,i)=>z.w>90||i!==1).map(f=>`<rect x="${x+z.w*f-5}" y="${by-2}" width="10" height="8" rx="2" fill="#26282c"/><rect x="${x+z.w*f-2}" y="${by+1}" width="4" height="3" fill="#f5a623"/>`).join('');
+    if(z.r==='GL') inner+=`<text class="rb" x="${x+z.w/2}" y="${by-7}" font-size="11">rosenbauer</text>`;
+    const my=z.y+z.h/2-6;
+    lab=`<text class="zl" x="${cx}" y="${my+8}" font-size="24">${esc(roomShort(r))}</text>`+(cnt?`<text class="zc" x="${cx}" y="${my+28}" font-size="14">${cnt}</text>`:'');
+  }else if(z.k==='cab'){
+    lab=`<text class="zl" x="${cx}" y="${z.ly}" font-size="19">${esc(roomShort(r))}</text>`+(cnt?`<text class="zc" x="${cx}" y="${z.ly+17}" font-size="13">${cnt}</text>`:'');
+  }else if(z.k==='roof'){
+    inner+=Array.from({length:Math.floor(z.w/16)},(_,i)=>`<line x1="${x+8+i*16}" x2="${x+8+i*16}" y1="${z.y+3}" y2="${z.y+z.h-3}" stroke="rgba(255,255,255,.28)" stroke-width="2"/>`).join('');
+    lab=`<text class="zl" x="${cx}" y="${z.y+z.h/2+5}" font-size="15">${esc(roomShort(r))}${cnt?' · '+cnt:''}</text>`;
+  }else{
+    const cy=z.y+z.h/2;
+    lab=`<text class="zl" x="${cx}" y="${cy+5}" font-size="14" transform="rotate(-90 ${cx} ${cy})">${esc(roomShort(r))}${cnt?' · '+cnt:''}</text>`;
+  }
+  return `<g class="zone k-${z.k}" data-room="${esc(r)}">${inner}${lab}</g>`;
+}
+function sideSVG(rev,counts){
+  return `<svg viewBox="0 0 ${VW} ${VH}" role="img" aria-label="${rev?'Beifahrerseite':'Fahrerseite'} des LF">${SVG_DEFS}
+   <g pointer-events="none"${rev?` transform="translate(${VW},0) scale(-1,1)"`:''}>${DECO}</g>${letteringSVG(rev)}
+   ${ZONES.map(z=>zoneSVG(z,rev,counts)).join('')}</svg>`;
+}
+function vehicleHTML(counts){
+  const ex=extraRooms();
+  return `<div class="sides two veh">
+   <div><div class="side-t">Fahrerseite (links)</div>${sideSVG(false,counts)}</div>
+   <div><div class="side-t">Beifahrerseite (rechts)</div>${sideSVG(true,counts)}</div>
+  </div>
+  ${ex.length?`<div class="side-t" style="margin-top:10px">Weitere Räume</div><div class="extra">${ex.map(r=>`<div class="zone" data-room="${esc(r)}"><span class="zl">${esc(roomShort(r))}</span></div>`).join('')}</div>`:''}`;
+}
+const zonesOf=r=>app.querySelectorAll(`.zone[data-room="${CSS.escape(r)}"]`);
+
+/* ===== Views ===== */
+const app=document.getElementById('app');
+let VIEW='start', ROUND=10;
+function setView(v){VIEW=v;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));render();window.scrollTo(0,0)}
+document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setView(b.dataset.v)});
+function render(){({start:vStart,drill:vDrillStart,quiz:vQuizStart,learn:vLearn,list:vList})[VIEW]()}
+const roundLen=()=>ROUND||ITEMS.length;
+
+const ICON={
+ drill:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/></svg>',
+ quiz:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>',
+ learn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg>',
+ list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>'};
+const GO='<svg class="go" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>';
+const wozuHTML=n=>WOZU[n]?`<span class="wozu">${esc(WOZU[n])}</span>`:'';
+function vStart(){
+  let r=0,f=0;Object.values(STATS).forEach(s=>{r+=s.r;f+=s.f});
+  const seen=ITEMS.filter(i=>STATS[i.name]&&STATS[i.name].r>0).length;
+  const weak=ITEMS.map(i=>({i,s:STATS[i.name]})).filter(x=>x.s&&x.s.f>0&&x.s.f>x.s.r*.5).sort((a,b)=>(b.s.f-b.s.r)-(a.s.f-a.s.r)).slice(0,6);
+  const mode=(v,t,d)=>`<button class="mode" data-go="${v}"><span class="ic">${ICON[v]}</span><span><b>${t}</b><span class="muted small">${d}</span></span>${GO}</button>`;
+  app.innerHTML=`
+  <div class="panel hello"><div><div class="eyebrow">Gerätekunde · LF</div><h2 style="margin:0 0 2px">Servus!</h2>
+   <p class="muted" style="margin:0">Übe, wo welches Gerät liegt. Was du falsch hast, kommt öfter dran.</p></div>
+   <div><div class="small muted" style="margin-bottom:4px">Fragen pro Runde</div>
+    <div class="seg" id="seg">${[10,20,0].map(n=>`<button data-n="${n}" class="${ROUND===n?'on':''}">${n||'Alle'}</button>`).join('')}</div></div>
+  </div>
+  <div class="grid">
+   ${mode('drill','Zuordnen','Gerät in den richtigen Geräteraum ziehen')}
+   ${mode('quiz','Quiz','Wo liegt …? · Was liegt in …? · Fotos')}
+   ${mode('learn','Lernen','Fahrzeug durchklicken, Fotos ansehen')}
+   ${mode('list','Beladeliste','Alle Geräte mit Fach und Wozu')}
+  </div>
+  <div class="panel exam" style="margin-top:14px"><div class="eyebrow">So läuft die Gerätekunde · Bestimmungen S. 15</div>
+   <ol class="small" style="margin:6px 0 0;padding-left:20px">
+    <li>Jeder Teilnehmer bekommt <b>zwei Geräte</b>.</li>
+    <li>Bei <b>geschlossenen Geräteräumen</b> mit einem <b>Handzeichen</b> zeigen, wo es liegt.</li>
+    <li><b>Funktion und Verwendungszweck</b> erklären – das grüne „Wozu“ hier im Trainer.</li>
+    <li><b>Kein zweiter Versuch.</b></li></ol></div>
+  <div class="panel"><h3>Dein Stand</h3>
+   <div class="stat"><div><b>${seen}<span class="small muted" style="font-family:Barlow"> / ${ITEMS.length}</span></b><span class="small muted">gekonnt</span></div>
+   <div><b>${r+f}</b><span class="small muted">Antworten</span></div>
+   <div><b>${r+f?Math.round(r/(r+f)*100)+' %':'–'}</b><span class="small muted">richtig</span></div></div>
+   <div class="meter"><i style="width:${Math.round(seen/ITEMS.length*100)}%"></i></div>
+   ${weak.length?`<h3 style="margin-top:14px">Noch üben</h3><table>${weak.map(x=>`<tr><td><b>${esc(x.i.name)}</b></td><td>${locHTML(x.i)}</td><td class="wocell">${itemBtn(x.i)}</td></tr>`).join('')}</table>`:''}
+   ${r+f?`<button class="btn ghostbtn" id="rs">Statistik zurücksetzen</button>`:''}
+  </div>
+  <div class="panel"><h3>Unser Fahrzeug</h3>
+   <p class="small muted" style="margin:0 0 10px">LF · Aufbau Rosenbauer · Betriebsfeuerwehr +GF+ u voestalpine Traisen · <b>Erster Stand:</b> Fahrerseite und Mannschaftsraum, der Rest folgt</p>
+   <div class="photos">${VEHICLE_PHOTOS.map(p=>`<figure><img src="${p.src}" alt="${esc(p.cap)}" loading="lazy"><figcaption>${esc(p.cap)}</figcaption></figure>`).join('')}</div></div>`;
+  app.querySelectorAll('.photos img').forEach(img=>img.onclick=()=>openLight(img.src));
+  app.querySelector('#seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;ROUND=+b.dataset.n;vStart()};
+  app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>setView(b.dataset.go));
+  const rs=app.querySelector('#rs'); if(rs) rs.onclick=()=>{if(rs.dataset.c){STATS={};LS.del(STORE_STATS);vStart()}else{rs.dataset.c=1;rs.textContent='Wirklich zurücksetzen? Nochmal tippen'}};
+}
+
+/* --- Zuordnen --- */
+let D=null;
+function vDrillStart(){D={q:pickN(roundLen()),i:0,score:0,wrong:[],done:false};vDrill()}
+function vDrill(){
+  if(D.i>=D.q.length) return vResult(D,'drill');
+  const it=D.q[D.i];D.done=false;
+  app.innerHTML=`
+  <div class="stage">
+   <div class="prog"><span>Gerät ${D.i+1} von ${D.q.length}</span><span>${D.score} richtig</span></div>
+   <div class="bar"><i style="width:${D.i/D.q.length*100}%"></i></div>
+   <div class="dcard" id="card"><div class="grip"></div><div><div class="nm">${esc(it.name)}</div><div class="small muted">Wo liegt das?</div></div></div>
+   <div class="fb" id="fb"></div>
+  </div>
+  <div class="panel">${vehicleHTML(false)}
+   <div class="hint">Karte in den Geräteraum ziehen – oder einfach den Raum antippen.</div></div>`;
+  const card=app.querySelector('#card');
+  app.querySelectorAll('.zone').forEach(z=>z.onclick=()=>drillAnswer(z.dataset.room));
+  let ghost=null,over=null;
+  card.addEventListener('pointerdown',e=>{
+    if(D.done)return; e.preventDefault();
+    ghost=card.cloneNode(true);ghost.classList.add('ghost');ghost.removeAttribute('id');document.body.appendChild(ghost);
+    card.classList.add('lifted');card.setPointerCapture(e.pointerId);mv(e);
+  });
+  function mv(e){
+    if(!ghost)return;
+    ghost.style.left=(e.clientX-ghost.offsetWidth/2)+'px';ghost.style.top=(e.clientY-ghost.offsetHeight/2)+'px';
+    const el=document.elementFromPoint(e.clientX,e.clientY);const z=el&&el.closest('.zone');
+    if(z!==over){over&&over.classList.remove('hover');over=z;over&&over.classList.add('hover')}
+  }
+  card.addEventListener('pointermove',mv);
+  const end=()=>{if(!ghost)return;ghost.remove();ghost=null;card.classList.remove('lifted');
+    if(over){over.classList.remove('hover');const r=over.dataset.room;over=null;drillAnswer(r)}};
+  card.addEventListener('pointerup',end);card.addEventListener('pointercancel',end);
+}
+function drillAnswer(room){
+  if(D.done)return;D.done=true;
+  const it=D.q[D.i],ok=inRoom(it,room);record(it,ok);
+  const mark=(r,c)=>zonesOf(r).forEach(e=>e.classList.add(c));
+  const fb=app.querySelector('#fb');
+  const where=posHTML(showLoc(it,ok?room:null));
+  if(ok){D.score++;mark(room,'ok');fb.className='fb show ok';fb.innerHTML=`<span>✔ Richtig: ${locHTML(it)}${wozuHTML(it.name)}</span><button class="btn" id="nx">Weiter</button>${where}`}
+  else{D.wrong.push(it);mark(room,'bad');it.rooms.forEach(r=>mark(r,'reveal'));
+    fb.className='fb show bad';fb.innerHTML=`<span>✘ Falsch – richtig ist ${locHTML(it)}${wozuHTML(it.name)}</span><button class="btn" id="nx">Weiter</button>${where}`;}
+  const nx=fb.querySelector('#nx');nx.onclick=()=>{D.i++;vDrill()};nx.focus({preventScroll:true});
+  fb.querySelectorAll('.posbox').forEach(b=>b.onclick=()=>openPos(showLoc(it,ok?room:null)));
+}
+
+/* --- Quiz --- */
+let Q=null;
+function vQuizStart(){
+  const qs=pickN(roundLen()).map(makeQ);
+  // Fotofragen einstreuen
+  if(QPHOTOS.length) for(let k=0;k<qs.length;k+=4){const p=rand(QPHOTOS);qs.splice(k+2,0,photoQ(p))}
+  Q={q:qs.slice(0,roundLen()),i:0,score:0,wrong:[]};vQuiz();
+}
+function roomOpts(correct,exclude){return shuffle([correct,...shuffle(roomsWithData().filter(r=>!exclude.includes(r))).slice(0,3)]).map(r=>({label:roomLabel(r),ok:r===correct}))}
+function photoQ(p){return {type:'photo',photo:p,prompt:'Wo im Fahrzeug ist das?',opts:roomOpts(p.room,[p.room]),explain:`<b>${esc(roomLabel(p.room))}</b> · ${esc(p.fach)}`}}
+function makeQ(it){
+  const r=rand(it.rooms), roll=Math.random();
+  const locsR=it.locs.filter(l=>l.room===r), fachs=fachsOf(r);
+  const base={it,r,explain:`<b>${esc(it.name)}</b> → ${locHTML(it)}`};
+  if(roll<.25&&fachs.length>=2&&locsR.length===1&&locsR[0].fach){
+    return {...base,type:'fach',prompt:`Wo genau ${esc(roomIn(r))} liegt: ${esc(it.name)}?`,opts:shuffle(fachs.slice()).map(f=>({label:f,ok:f===locsR[0].fach}))};
+  }
+  const other=ITEMS.filter(x=>!inRoom(x,r));
+  if(roll<.55&&other.length>=3){
+    return {...base,type:'what',prompt:`Was liegt ${esc(roomIn(r))}?`,opts:shuffle([{label:it.name,ok:true},...shuffle(other.slice()).slice(0,3).map(x=>({label:x.name,ok:false}))])};
+  }
+  return {...base,type:'where',prompt:`Wo liegt: ${esc(it.name)}?`,opts:roomOpts(r,it.rooms)};
+}
+function vQuiz(){
+  if(Q.i>=Q.q.length) return vResult(Q,'quiz');
+  const c=Q.q[Q.i];
+  app.innerHTML=`<div class="panel">
+   <div class="prog"><span>Frage ${Q.i+1} von ${Q.q.length}</span><span>${Q.score} richtig</span></div>
+   <div class="bar"><i style="width:${Q.i/Q.q.length*100}%"></i></div>
+   ${c.photo?`<img class="qphoto" src="${c.photo.src}" alt="Foto eines Geräteraums">`:''}
+   <div class="q">${c.prompt}</div>
+   <div class="opts">${c.opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o.label)}</button>`).join('')}</div>
+   <div class="fb" id="fb"></div></div>`;
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    const ok=c.opts[+b.dataset.k].ok; if(c.it)record(c.it,ok);
+    app.querySelectorAll('.opt').forEach((x,k)=>{x.disabled=true;if(c.opts[k].ok)x.classList.add('ok')});
+    if(!ok)b.classList.add('bad');
+    if(ok)Q.score++;else if(c.it)Q.wrong.push(c.it);
+    const fb=app.querySelector('#fb');
+    const l=c.it?showLoc(c.it,c.r):null;
+    fb.className='fb show '+(ok?'ok':'bad');fb.innerHTML=`<span>${ok?'✔':'✘'} ${c.explain}${c.it?wozuHTML(c.it.name):''}</span><button class="btn" id="nx">Weiter</button>${posHTML(l)}`;
+    const nx=fb.querySelector('#nx');nx.onclick=()=>{Q.i++;vQuiz()};nx.focus({preventScroll:true});
+    fb.querySelectorAll('.posbox').forEach(b=>b.onclick=()=>openPos(l));
+    fb.scrollIntoView({block:'nearest',behavior:'smooth'});
+  });
+}
+function vResult(S,again){
+  const n=S.q.length,p=Math.round(S.score/n*100);
+  const wr=[...new Map(S.wrong.map(i=>[i.name,i])).values()];
+  app.innerHTML=`<div class="panel"><div class="eyebrow">${again==='drill'?'Zuordnen':'Quiz'}</div><h2>Runde fertig</h2>
+   <div class="result-big">${S.score} / ${n}</div><div class="muted">${p} % richtig${p===100?' – sauber!':p>=80?' – gut dabei!':' – dranbleiben!'}</div>
+   ${wr.length?`<h3 style="margin-top:16px">Das solltest du dir noch anschauen</h3>
+   <table>${wr.map(i=>`<tr><td><b>${esc(i.name)}</b>${wozuHTML(i.name)}</td><td>${locHTML(i)}</td><td class="wocell">${itemBtn(i)}</td></tr>`).join('')}</table>`:''}
+   <div class="row" style="margin-top:16px"><button class="btn" id="ag">Neue Runde</button><button class="btn sec" id="hm">Zum Start</button></div></div>`;
+  app.querySelector('#ag').onclick=()=>again==='drill'?vDrillStart():vQuizStart();
+  app.querySelector('#hm').onclick=()=>setView('start');
+}
+
+/* --- Lernen --- */
+let SEL='GL';
+function vLearn(){
+  app.innerHTML=`<div class="panel">${vehicleHTML(true)}<div class="hint">Raum antippen, um Fotos und Beladung zu sehen.</div></div>
+  <div class="panel" id="rp"></div>
+  <div class="panel"><h3>Gerät suchen</h3><input type="search" id="s" placeholder="z. B. Standrohr, Saugkorb …"><div id="sr" style="margin-top:8px"></div></div>`;
+  app.querySelectorAll('.zone').forEach(z=>z.onclick=()=>{SEL=z.dataset.room;roomPanel()});
+  roomPanel();
+  const s=app.querySelector('#s'),sr=app.querySelector('#sr');
+  s.oninput=()=>{const t=s.value.trim().toLowerCase();if(!t){sr.innerHTML='';return}
+    const h=ITEMS.filter(i=>(i.name+' '+i.locs.map(l=>l.hint).join(' ')).toLowerCase().includes(t));
+    sr.innerHTML=h.length?`<table>${h.map(i=>`<tr><td><b>${esc(i.name)}</b></td><td>${locHTML(i)}</td><td class="wocell">${itemBtn(i)}</td></tr>`).join('')}</table>`:'<span class="muted small">Nichts gefunden.</span>'};
+}
+function roomTable(r,filter){
+  const rows=ROWS.filter(x=>x.room===r&&(!filter||filter(x)));if(!rows.length)return '';
+  const groups=[...new Set(rows.map(x=>x.fach))];
+  const head=!(groups.length===1&&!groups[0]);
+  return groups.map(g=>`${head?`<div class="fachh">${esc(g||'allgemein')}</div>`:''}<table>${rows.filter(x=>x.fach===g).map(x=>`<tr><td><b>${esc(x.name)}</b>${wozuHTML(x.name)}${x.hint?`<span class="hint-m">${esc(x.hint)}</span>`:''}</td><td class="muted hint-d" style="width:40%">${esc(x.hint)}</td><td class="wocell">${posBtn(x)}</td></tr>`).join('')}</table>`).join('');
+}
+function roomPanel(){
+  app.querySelectorAll('.zone').forEach(z=>z.classList.toggle('sel',z.dataset.room===SEL));
+  const ph=PHOTOS.filter(p=>p.room===SEL);
+  app.querySelector('#rp').innerHTML=`<h2>${esc(roomLabel(SEL))}</h2>`+
+   (ph.length?`<div class="photos">${ph.map(p=>`<figure><img src="${p.src}" alt="${esc(p.fach)}" loading="lazy"><figcaption>${esc(p.fach)}</figcaption></figure>`).join('')}</div>`:'')+
+   (roomTable(SEL)||'<span class="muted">Für diesen Raum ist die Beladung noch nicht eingetragen.</span>')+
+   (ROOM_NOTES[SEL]?`<div class="note">${ROOM_NOTES[SEL]}</div>`:'');
+  app.querySelectorAll('#rp img').forEach(img=>img.onclick=()=>openLight(img.src));
+}
+const posBtn=l=>l&&l.pos?`<button class="wo" data-pos="${ROWS.indexOf(l)}" aria-label="Position von ${esc(l.name)} zeigen">Wo?</button>`:'';
+const itemBtn=it=>posBtn(showLoc(it));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pos]');if(b){e.stopPropagation();openPos(ROWS[+b.dataset.pos])}});
+function openPos(l){if(!l)return;const d=document.createElement('div');d.className='light';d.innerHTML=posHTML(l,true);d.onclick=()=>d.remove();document.body.appendChild(d)}
+function openLight(src){const d=document.createElement('div');d.className='light';d.innerHTML=`<img src="${src}" alt="">`;d.onclick=()=>d.remove();document.body.appendChild(d)}
+
+/* --- Beladeliste (nur Ansicht) --- */
+function vList(){
+  const open=LAYOUT.filter(r=>!ROWS.some(x=>x.room===r));
+  app.innerHTML=`<div class="panel"><h2>Beladeliste</h2>
+   <p class="small muted" style="margin-top:0">${ITEMS.length} Geräte · ${ROWS.length} Positionen · ${esc(LIST_STAND)}.${open.length?' Noch nicht erfasst: '+open.map(roomShort).join(', ')+'.':''}</p>
+   <input type="search" id="s" placeholder="Gerät suchen …" style="margin-bottom:6px">
+   <div id="lt"></div></div>
+  ${NOT_IN_CAR.length?`<div class="panel"><h3>Auf der Prüfungskarte, aber nicht im Fahrzeug</h3><ul class="offcar small">${NOT_IN_CAR.map(x=>`<li><b>${esc(x[0])}</b> – ${esc(x[1])}${wozuHTML(x[0])}</li>`).join('')}</ul></div>`:''}`;
+  const s=app.querySelector('#s'),lt=app.querySelector('#lt');
+  const draw=()=>{const t=s.value.trim().toLowerCase();const f=t?x=>(x.name+' '+x.hint).toLowerCase().includes(t):null;
+    lt.innerHTML=roomsWithData().map(r=>{const h=roomTable(r,f);return h?`<h3 style="margin-top:16px">${esc(roomLabel(r))}</h3>${h}`:''}).join('')||'<span class="muted small">Nichts gefunden.</span>'};
+  s.oninput=draw;draw();
+}
+
+render();
+</script>
+</body>
+</html>
