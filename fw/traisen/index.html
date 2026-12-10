@@ -669,7 +669,7 @@ function vStart(){
    ${r+f?`<button class="btn ghostbtn" id="rs">Statistik zurücksetzen</button>`:''}
   </div>
   <div class="panel"><h3>Unser Fahrzeug</h3>
-   <p class="small muted" style="margin:0 0 10px">TLFA 3000/200 · MAN LE 14.280 · Aufbau Rosenbauer AT2 · Betriebsfeuerwehr +GF+ u voestalpine Traisen</p>
+   <p class="small muted" style="margin:0 0 10px">TLFA 3000/200 · MAN LE 14.280 · Aufbau Rosenbauer AT2 · Betriebsfeuerwehr voestalpine GmbH &amp; Co&nbsp;KG&nbsp;+&nbsp;GF Traisen</p>
    <div class="photos">${VEHICLE_PHOTOS.map(p=>`<figure><img src="${p.src}" alt="${esc(p.cap)}" loading="lazy"><figcaption>${esc(p.cap)}</figcaption></figure>`).join('')}</div></div>`;
   app.querySelectorAll('.photos img').forEach(img=>img.onclick=()=>openLight(img.src));
   app.querySelector('#seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;ROUND=+b.dataset.n;vStart()};
