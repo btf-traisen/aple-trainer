@@ -17,7 +17,7 @@ Online über **GitHub Pages**: https://l33tjt1337.github.io/aple-trainer/
 | `fw/traisen/lf/index.html` | Trainer LF (BTF Traisen), eigener Lernstand `aple_lf_stats_v1`, Fotos in `fw/traisen/lf/img/`. Erster Stand 10.12.2026: nur Fahrerseite (Raum `GL`) + Mannschaftsraum-Sitzkiste; Beifahrerseite (`GR`), Heck, Dach fehlen noch. |
 | `fw/feuerwehr2/` | Platzhalter für die zweite Feuerwehr |
 | `downloads/<feuerwehr>/` | PDFs zum Herunterladen |
-| `logos/` | voestalpine.svg, gf.svg, btf-traisen.png |
+| `logos/` | voestalpine.svg, gf.svg, btf-traisen-wappen.svg/.png (Wappen im Kopf + Favicon, seit 10.12.2026), btf-traisen-logo.svg/.png (komplettes Logo mit Firmenlogos, auch App-Icons), btf-traisen.png (altes rundes Abzeichen, nicht mehr verwendet) |
 | `fonts/` | Barlow + Barlow Condensed (woff2, lokal – keine Google-Fonts-Verbindung wegen DSGVO) |
 | `manifest.webmanifest`, `icon-*.png` | „Als App aufs Handy“ (Home-Bildschirm-Symbol) |
 | `fw/traisen/hero.jpg` | Titelbild auf der Startseite nach der Anmeldung |
