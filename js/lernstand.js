@@ -52,9 +52,7 @@ const LERNSTAND = (() => {
     if (!n) return `
       <div class="panel ls-ask">
         <h3>Wie heißt du?</h3>
-        <p class="small muted" style="margin:0">Damit die Ausbilder sehen, wie weit du bist: Nach jeder Runde wird dein Ergebnis
-        (Name, Fahrzeug, Punkte, Datum) an die BTF Traisen geschickt. Nur die Ausbilder sehen das, nicht die anderen Teilnehmer.
-        Bitte gib deinen Namen ein, dann geht's los.</p>
+        <p class="small muted" style="margin:0">Dient zu Lernstanderfassung</p>
         <div class="ls-row"><input id="ls-in" type="text" maxlength="40" autocomplete="name" placeholder="Vor- und Nachname">
         <button class="btn" id="ls-ok">Speichern</button></div>
       </div>`;
