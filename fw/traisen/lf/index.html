@@ -299,6 +299,29 @@ Not-Rettungsgeräte-Set;MR;Sitzkiste;Fachschild „Notrettungsset“, oranger Be
 Rettungsleine 30 m mit Beutel;MR;Sitzkiste;Fachschild „Rettungsleine“;mr-sitzkiste 47,81
 Feuerwehrgurt;MR;Sitzkiste;Fachschild „FW-Gurt“ – Gurte Nr. 4, 5, 6;mr-sitzkiste 47,87
 Pressluftatmer;MR;Sitzbank;Halterungen über der Sitzkiste;mr-sitzkiste 62,18
+Saugschlauch A;HECK;oben;6 Stk. (2 links, 4 in der Mitte), Fachschild „A-Saugschlauch“;heck-mitte 50,14 | heck-gesamt 54,32
+Druckschlauch C;HECK;links und rechts neben der Pumpe;je 3 Stk. (grün);heck-links 45,32 | heck-gesamt 17,42
+B-Mehrzweckstrahlrohr;HECK;links, unter den C-Schläuchen;Fachschild „B-Strahlrohr“;heck-schlaeuche 62,78 | heck-links 50,53
+C-Mehrzweckstrahlrohr;HECK;rechts, unter den C-Schläuchen;2 Stk., Fachschild „C-Strahlrohr“;heck-rechts 50,34
+Sammelstück 2B-A;HECK;links unten;rot, Fachschild „Sammelstück 2B-A“;heck-links 38,69 | heck-sammelstueck 62,15
+Verteiler B-CBC;HECK;links unten am Boden;Fachschild „Verteiler“;heck-sammelstueck 75,75 | heck-links 45,88
+Schaummittelbehälter;HECK;links, hinter dem Sammelstück;gelber Kanister;heck-links 55,72
+Brechstange (Brecheisen);HECK;Alu-Lade über der Pumpe;Fachschild „Brecheisen“ – Achtung, Lade kippt!;heck-mitte 14,34
+Feuerwehraxt;HECK;Alu-Lade über der Pumpe;Fachschild „FW-Axt“;heck-alulade 45,40 | heck-mitte 14,36
+Hacke;HECK;Alu-Lade über der Pumpe;Fachschild „Hacke lang“;heck-mitte 14,39
+Fass-/Stichschaufel;HECK;Alu-Lade über der Pumpe;Fachschild „Stichschaufel“;heck-mitte 88,34
+Standrohr;HECK;Alu-Lade über der Pumpe;Fachschild „Standrohr 2B“;heck-alulade 72,45 | heck-mitte 88,37
+Handsäge;HECK;Alu-Lade über der Pumpe;Fachschild „Bogensäge“;heck-mitte 88,40
+Straßenbesen;HECK;Alu-Lade über der Pumpe;Fachschild „Straßenbesen“;heck-mitte 84,42
+Schlauchhalter;HECK;links unter der Alu-Lade;graue Box, Fachschild „Schlauchhalter“;heck-schlauchhalter 33,64 | heck-mitte 12,63
+Leinensatz für Saugschlauchleitung;HECK;rechts unter der Alu-Lade;oranger Beutel, Fachschild „Saugerleinen“;heck-saugerleinen 64,52 | heck-mitte 84,59
+Kupplungsschlüssel ABC;HECK;rechts, Mitte;Fachschild „Kupplungsschl. ABC“;heck-rechts 52,48
+Übergangsstück A-B;HECK;rechts unten;blau, Fachschild „Übergangsst. A-B“;heck-rechts 46,69
+Übergangsstück B-C;HECK;rechts unten;Fachschild „Übergangsst. B-C“;heck-rechts 63,66
+Saugkorb A mit Ventil;HECK;rechts am Boden;Fachschild „Saugkopf“;heck-saugkopf 62,48 | heck-rechts 52,83
+Schutzkorb für Saugkorb A;HECK;rechts am Boden;Lochblech-Korb auf dem Saugkopf;heck-saugkopf 65,30
+Unterflurhydrantenschlüssel;HECK;rechts am Boden;Fachschild „Unterflurhydrantenschl.“;heck-saugkopf 28,60
+Überflurhydrantenschlüssel (Hydrantenschlüssel);HECK;rechts am Boden, vorne;Fachschild „Überflurhydrantenschl.“;heck-saugkopf 42,84
 Schiebleiter;DACH;;2-teilig, 8 m (JUST);aussen-links-offen 50,20
 `;
 
@@ -309,9 +332,20 @@ const PHOTOS=[
  {src:'img/gl-mitte.jpg',room:'GL',fach:'Mitte: Schläuche, Säge, Schaum'},
  {src:'img/gl-armaturen.jpg',room:'GL',fach:'Armaturenfach: Standrohr, Übergangsstück'},
  {src:'img/mr-sitzkiste.jpg',room:'MR',fach:'Sitzkiste im Mannschaftsraum'},
+ {src:'img/heck-gesamt.jpg',room:'HECK',fach:'Heck offen: Pumpe, Alu-Lade, Saugschläuche'},
+ {src:'img/heck-links.jpg',room:'HECK',fach:'Heck links: C-Schläuche, Strahlrohre, Sammelstück, Verteiler'},
+ {src:'img/heck-mitte.jpg',room:'HECK',fach:'Heck Mitte: A-Saugschläuche, Alu-Lade, Pumpe'},
+ {src:'img/heck-alulade.jpg',room:'HECK',fach:'Alu-Lade offen: Axt, Hacke, Standrohr, Besen'},
+ {src:'img/heck-schlauchhalter.jpg',room:'HECK',fach:'Unter der Alu-Lade links: Schlauchhalter',noquiz:true},
+ {src:'img/heck-saugerleinen.jpg',room:'HECK',fach:'Unter der Alu-Lade rechts: Saugerleinen',noquiz:true},
+ {src:'img/heck-rechts.jpg',room:'HECK',fach:'Heck rechts: C-Strahlrohre, Kupplungsschlüssel, Übergangsstücke, Saugkopf'},
+ {src:'img/heck-saugkopf.jpg',room:'HECK',fach:'Heck rechts unten: Saugkopf, Hydrantenschlüssel'},
+ {src:'img/heck-sammelstueck.jpg',room:'HECK',fach:'Heck links unten: Sammelstück, Verteiler',noquiz:true},
+ {src:'img/heck-schlaeuche.jpg',room:'HECK',fach:'Heck links: C-Schläuche, B-Strahlrohr',noquiz:true},
 ];
 const VEHICLE_PHOTOS=[
  {src:'img/aussen-links-offen.jpg',cap:'Fahrerseite (links), Rollläden offen'},
+ {src:'img/heck-gesamt.jpg',cap:'Heck, Rollladen offen'},
 ];
 const ROOM_NOTES={};
 const NOT_IN_CAR=[];
@@ -508,7 +542,7 @@ function vStart(){
    ${r+f?`<button class="btn ghostbtn" id="rs">Statistik zurücksetzen</button>`:''}
   </div>
   <div class="panel"><h3>Unser Fahrzeug</h3>
-   <p class="small muted" style="margin:0 0 10px">LF · Aufbau Rosenbauer · Betriebsfeuerwehr voestalpine GmbH &amp; Co&nbsp;KG&nbsp;+&nbsp;GF Traisen · <b>Erster Stand:</b> Fahrerseite und Mannschaftsraum, der Rest folgt</p>
+   <p class="small muted" style="margin:0 0 10px">LF · Aufbau Rosenbauer · Betriebsfeuerwehr voestalpine GmbH &amp; Co&nbsp;KG&nbsp;+&nbsp;GF Traisen · <b>Stand:</b> Fahrerseite, Heck und Mannschaftsraum – Beifahrerseite und Dach folgen</p>
    <div class="photos">${VEHICLE_PHOTOS.map(p=>`<figure><img src="${p.src}" alt="${esc(p.cap)}" loading="lazy"><figcaption>${esc(p.cap)}</figcaption></figure>`).join('')}</div></div>`;
   app.querySelectorAll('.photos img').forEach(img=>img.onclick=()=>openLight(img.src));
   app.querySelector('#seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;ROUND=+b.dataset.n;vStart()};

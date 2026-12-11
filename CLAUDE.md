@@ -14,7 +14,7 @@ Online über **GitHub Pages**: https://l33tjt1337.github.io/aple-trainer/
 |---|---|
 | `index.html` | Startseite: Feuerwehr wählen, Code, dann Trainer-Link + Downloads. Feuerwehren in `FEUERWEHREN` (Abschnitt 1 im Script). |
 | `fw/traisen/index.html` | Trainer TLFA 3000 AT2 (BTF Traisen), Daten in `const DATA` und `PHOTOS`, Fotos in `fw/traisen/img/`. Leitet zur Startseite, wenn nicht als `traisen` angemeldet. |
-| `fw/traisen/lf/index.html` | Trainer LF (BTF Traisen), eigener Lernstand `aple_lf_stats_v1`, Fotos in `fw/traisen/lf/img/`. Erster Stand 10.12.2026: nur Fahrerseite (Raum `GL`) + Mannschaftsraum-Sitzkiste; Beifahrerseite (`GR`), Heck, Dach fehlen noch. |
+| `fw/traisen/lf/index.html` | Trainer LF (BTF Traisen), eigener Lernstand `aple_lf_stats_v1`, Fotos in `fw/traisen/lf/img/`. Stand 11.12.2026: Fahrerseite (`GL`), Heck (`HECK`, Fotos `heck-*.jpg`) + Mannschaftsraum-Sitzkiste; Beifahrerseite (`GR`) und Dach fehlen noch. `DATA` hier direkt von Hand gepflegt (kein gen_app.py). Startseite `geraete` = Anzahl verschiedener Gerätenamen in `DATA`. |
 | `fw/feuerwehr2/` | Platzhalter für die zweite Feuerwehr |
 | `downloads/<feuerwehr>/` | PDFs zum Herunterladen |
 | `logos/` | voestalpine.svg, gf.svg, btf-traisen-wappen.svg/.png (Wappen im Kopf + Favicon, seit 10.12.2026), btf-traisen-logo.svg/.png (komplettes Logo mit Firmenlogos, auch App-Icons), btf-traisen.png (altes rundes Abzeichen, nicht mehr verwendet) |
