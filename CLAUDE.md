@@ -34,6 +34,10 @@ Online über **GitHub Pages**: https://l33tjt1337.github.io/aple-trainer/
 - `DATA` und `WOZU` im Trainer werden in der Claude-Arbeitsumgebung mit `gen_app.py` aus `data_voll.txt` + `pdf/cards.py` erzeugt – nicht von Hand doppelt pflegen.
 - Prüfungskarten-Namen links, Name im Fahrzeug steht im Hinweis.
 
+## Lernstand an Ausbilder
+- `js/lernstand.js` (in beiden Trainern eingebunden): Name abfragen (`localStorage` `aple_name`, `-` = ohne Namen), nach jeder Runde POST an ein Google Formular (Antworten nur für den Besitzer sichtbar).
+- Formular-Adresse + `entry.`-Nummern oben in `FORM` eintragen. Solange `FORM.url` leer ist, wird weder gefragt noch geschickt.
+
 ## Wichtig
 - Anmeldung: `sessionStorage` `btf_feuerwehr` – gilt nur, solange Tab/App offen ist; bei jedem Öffnen Feuerwehr + Code neu eingeben (so gewünscht).
 - Lernstand: `localStorage` `aple_tlfa_stats_v2` (Traisen) – nicht umbenennen.
