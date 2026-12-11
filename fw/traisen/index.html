@@ -628,7 +628,7 @@ const app=document.getElementById('app');
 let VIEW='start', ROUND=10;
 function setView(v){VIEW=v;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));render();window.scrollTo(0,0)}
 document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setView(b.dataset.v)});
-function render(){({start:vStart,drill:vDrillStart,quiz:vQuizStart,learn:vLearn,list:vList})[VIEW]()}
+function render(){if(LERNSTAND.needsName()&&VIEW!=='start'){VIEW='start';document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v==='start'))}({start:vStart,drill:vDrillStart,quiz:vQuizStart,learn:vLearn,list:vList})[VIEW]()}
 const roundLen=()=>ROUND||ITEMS.length;
 
 const ICON={
@@ -639,6 +639,7 @@ const ICON={
 const GO='<svg class="go" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>';
 const wozuHTML=n=>WOZU[n]?`<span class="wozu">${esc(WOZU[n])}</span>`:'';
 function vStart(){
+  if(LERNSTAND.needsName()){app.innerHTML=LERNSTAND.panelHTML();LERNSTAND.bind(app,vStart);const i=app.querySelector('#ls-in');if(i)i.focus();return}
   let r=0,f=0;Object.values(STATS).forEach(s=>{r+=s.r;f+=s.f});
   const seen=ITEMS.filter(i=>STATS[i.name]&&STATS[i.name].r>0).length;
   const weak=ITEMS.map(i=>({i,s:STATS[i.name]})).filter(x=>x.s&&x.s.f>0&&x.s.f>x.s.r*.5).sort((a,b)=>(b.s.f-b.s.r)-(a.s.f-a.s.r)).slice(0,6);

@@ -35,7 +35,7 @@ Online über **GitHub Pages**: https://l33tjt1337.github.io/aple-trainer/
 - Prüfungskarten-Namen links, Name im Fahrzeug steht im Hinweis.
 
 ## Lernstand an Ausbilder
-- `js/lernstand.js` (in beiden Trainern eingebunden): Name abfragen (`localStorage` `aple_name`, `-` = ohne Namen), nach jeder Runde POST an ein Google Formular (Antworten nur für den Besitzer sichtbar).
+- `js/lernstand.js` (in beiden Trainern eingebunden): Name ist Pflicht (`localStorage` `aple_name`; ohne Namen zeigt der Trainer nur die Namensabfrage, alle Ansichten gesperrt), nach jeder Runde POST an ein Google Formular (Antworten nur für den Besitzer sichtbar).
 - Formular-Adresse + `entry.`-Nummern oben in `FORM` eintragen. Solange `FORM.url` leer ist, wird weder gefragt noch geschickt.
 
 ## Wichtig
