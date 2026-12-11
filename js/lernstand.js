@@ -13,14 +13,14 @@ const LERNSTAND = (() => {
 
   /* ---- 1. Formular-Daten (aus dem „vorausgefüllten Link“) ---- */
   const FORM = {
-    url: '',            // https://docs.google.com/forms/d/e/…/formResponse
+    url: 'https://docs.google.com/forms/d/e/1FAIpQLScvI-DYKzuKdhlcNv9tVzsfFHfGv7Voorn4vPrP0RThKlGA3w/formResponse',
     felder: {           // entry-Nummern der Fragen im Formular
-      name:     '',     // z. B. 'entry.123456789'
-      fahrzeug: '',
-      modus:    '',
-      runde:    '',
-      gekonnt:  '',
-      richtig:  ''
+      name:     'entry.103238734',
+      fahrzeug: 'entry.1899850793',
+      modus:    'entry.956101143',
+      runde:    'entry.1990195555',
+      gekonnt:  'entry.444536074',
+      richtig:  'entry.1783716705'
     }
   };
 
