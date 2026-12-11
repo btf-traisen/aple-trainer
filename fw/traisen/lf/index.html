@@ -283,7 +283,7 @@ Arbeitsleine;GL;Schwenkregal, oberes Fach;Fachschild „Arbeitsleine“, in der 
 Schnür- und Bindeleinen;GL;Schwenkregal, oberes Fach;Fachschild „Schnürleine“, in der grauen Box;gl-schwenkregal 78,18
 Kraftstoffkanister;GL;Schwenkregal, oberes Fach;Fachschild „Öl+Benzinkanister für Rettungssäge“;gl-schwenkregal 29,20
 Stützkrümmer B;GL;Schwenkregal, oberes Fach und Armaturenfach;Fachschild „Stützkrümmer B“;gl-schwenkregal 19,20 | gl-armaturen 78,90
-Verteiler B-CBC;GL;Schwenkregal, unteres Fach;rot, mit Handrädern;aussen-links-offen 41,62
+Verteiler B-CBC;GL;Schwenkregal, unteres Fach;rot, mit Handrädern, Fachschild „Verteiler B-CBC“;gl-regal 57,82 | aussen-links-offen 41,62
 Motorkettensäge;GL;Mitte, oberes Fach;orange Säge über den C-Schläuchen;gl-mitte 34,34 | aussen-links-offen 63,46
 Druckschlauch B;GL;Mitte oben;4 Stk. oben, 2 Stk. unten neben den C-Schläuchen;gl-mitte 62,25 | aussen-links-offen 78,40
 Druckschlauch C;GL;Mitte unten;3 Stk.;gl-mitte 31,62 | aussen-links-offen 64,58
@@ -291,6 +291,8 @@ Schaumlöschausrüstung;GL;Pumpenbereich;Schaumrohr S2 (silber) und Zumischer Z2
 Schaummittelbehälter;GL;Pumpenbereich, unten;4 gelbe Kanister 20 l;gl-mitte 72,82 | aussen-links-offen 85,70
 D-Saugschlauch für Zumischer;GL;Pumpenbereich;schwarzer Schlauch zwischen Zumischer und Kanistern;gl-mitte 61,73
 Standrohr;GL;Armaturenfach vorne unten;;gl-armaturen 22,32
+Hohlstrahlrohr C;GL;Pumpenbereich, unten;schwarz mit Pistolengriff, Fachschild „C-Strahlrohr“;gl-schaum 42,60
+Überflurhydrantenschlüssel (Hydrantenschlüssel);GL;Schwenkregal, unteres Fach;Fachschild „Hydrantenschlüssel“;gl-regal 72,88
 Übergangsstück A-B;GL;Armaturenfach vorne unten;Fachschild „Übergangsst. A-B“;gl-armaturen 70,48
 Kupplungsschlüssel ABC;GL;Armaturenfach vorne unten;Fachschild „Kupplungsschl. ABC“, daneben Kanalratten B und C;gl-armaturen 50,80
 Schutzkorb für Saugkorb A;GL;Armaturenfach;Drahtschutzkorb;gl-armaturen 82,22
@@ -303,6 +305,7 @@ Saugschlauch A;HECK;oben;6 Stk. (2 links, 4 in der Mitte), Fachschild „A-Saugs
 Druckschlauch C;HECK;links und rechts neben der Pumpe;je 3 Stk. (grün);heck-links 45,32 | heck-gesamt 17,42
 B-Mehrzweckstrahlrohr;HECK;links, unter den C-Schläuchen;Fachschild „B-Strahlrohr“;heck-schlaeuche 62,78 | heck-links 50,53
 C-Mehrzweckstrahlrohr;HECK;rechts, unter den C-Schläuchen;2 Stk., Fachschild „C-Strahlrohr“;heck-rechts 50,34
+C-Mehrzweckstrahlrohr;HECK;links, unter den C-Schläuchen;Pistolenstrahlrohr, Fachschild „Pistolenstrahlr.“;heck-schlaeuche 18,80
 Sammelstück 2B-A;HECK;links unten;rot, Fachschild „Sammelstück 2B-A“;heck-links 38,69 | heck-sammelstueck 62,15
 Verteiler B-CBC;HECK;links unten am Boden;Fachschild „Verteiler“;heck-sammelstueck 75,75 | heck-links 45,88
 Schaummittelbehälter;HECK;links, hinter dem Sammelstück;gelber Kanister;heck-links 55,72
@@ -315,6 +318,7 @@ Handsäge;HECK;Alu-Lade über der Pumpe;Fachschild „Bogensäge“;heck-mitte 8
 Straßenbesen;HECK;Alu-Lade über der Pumpe;Fachschild „Straßenbesen“;heck-mitte 84,42
 Schlauchhalter;HECK;links unter der Alu-Lade;graue Box, Fachschild „Schlauchhalter“;heck-schlauchhalter 33,64 | heck-mitte 12,63
 Leinensatz für Saugschlauchleitung;HECK;rechts unter der Alu-Lade;oranger Beutel, Fachschild „Saugerleinen“;heck-saugerleinen 64,52 | heck-mitte 84,59
+Kabeltrommel 400V;HECK;rechts unten, hinter dem Saugkopf;rot;heck-rechts 24,74
 Kupplungsschlüssel ABC;HECK;rechts, Mitte;Fachschild „Kupplungsschl. ABC“;heck-rechts 52,48
 Übergangsstück A-B;HECK;rechts unten;blau, Fachschild „Übergangsst. A-B“;heck-rechts 46,69
 Übergangsstück B-C;HECK;rechts unten;Fachschild „Übergangsst. B-C“;heck-rechts 63,66
@@ -331,6 +335,11 @@ const PHOTOS=[
  {src:'img/gl-schwenkregal.jpg',room:'GL',fach:'Schwenkregal: Winde, Hartholz, Löscheimer'},
  {src:'img/gl-mitte.jpg',room:'GL',fach:'Mitte: Schläuche, Säge, Schaum'},
  {src:'img/gl-armaturen.jpg',room:'GL',fach:'Armaturenfach: Standrohr, Übergangsstück'},
+ {src:'img/gl-regal.jpg',room:'GL',fach:'Schwenkregal komplett: Löscheimer, Winde, Hartholz, Verteiler, Hydrantenschlüssel'},
+ {src:'img/gl-schaum.jpg',room:'GL',fach:'Pumpenbereich: Schaumrohr, Hohlstrahlrohr C'},
+ {src:'img/gl-kanister.jpg',room:'GL',fach:'Pumpenbereich unten: Schaummittelkanister, Hohlstrahlrohr C',noquiz:true},
+ {src:'img/gl-armaturen-nah.jpg',room:'GL',fach:'Armaturenfach: Standrohr, Kupplungsschlüssel, Übergangsstück A-B',noquiz:true},
+ {src:'img/gl-regal-oben.jpg',room:'GL',fach:'Schwenkregal oben: Stützkrümmer, Kanister, Löscheimer, Winde',noquiz:true},
  {src:'img/mr-sitzkiste.jpg',room:'MR',fach:'Sitzkiste im Mannschaftsraum'},
  {src:'img/heck-gesamt.jpg',room:'HECK',fach:'Heck offen: Pumpe, Alu-Lade, Saugschläuche'},
  {src:'img/heck-links.jpg',room:'HECK',fach:'Heck links: C-Schläuche, Strahlrohre, Sammelstück, Verteiler'},
