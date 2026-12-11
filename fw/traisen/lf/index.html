@@ -296,6 +296,15 @@ Hohlstrahlrohr C;GL;Pumpenbereich, unten;schwarz mit Pistolengriff, Fachschild �
 Übergangsstück A-B;GL;Armaturenfach vorne unten;Fachschild „Übergangsst. A-B“;gl-armaturen 70,48
 Kupplungsschlüssel ABC;GL;Armaturenfach vorne unten;Fachschild „Kupplungsschl. ABC“, daneben Kanalratten B und C;gl-armaturen 50,80
 Schutzkorb für Saugkorb A;GL;Armaturenfach;Drahtschutzkorb;gl-armaturen 82,22
+Druckschlauch B;GR;hinten, oben über dem Stromerzeuger;grün, mehrere Stk.;gr-stromerzeuger 65,18
+Kabeltrommel 400V;GR;hinten, neben dem Stromerzeuger;rot, Fachschild „Vert. Kabeltrommel“ – auch vom Heck aus zu sehen;gr-stromerzeuger 20,60
+Wechselstromkabeltrommel 230 V;GR;Regal, oberes Fach links;gelbes Kabel, Fachschild „Kabeltrommel 220 V“;gr-regal 30,25
+Lichtfluter;GR;Regal, oberes Fach rechts;2 Holzkisten „Scheinwerfer 220 V 500 W“, Fachschild „Fluter“;gr-regal 78,30
+Werkzeugsatz mit Trage;GR;Regal, unteres Fach;grüner Werkzeugkasten, Fachschild „Werkzeugtrage“;gr-regal 35,78
+Druckschlauch C;GR;Regal, hinter der Werkzeugtrage;;gr-regal 52,58
+Pulverlöscher;GR;Löscherfach;Fachschild „Löscher P12“;gr-loescher 28,45
+Unterwasserpumpe;GR;Löscherfach, unten;Fachschild „Tauchpumpe“;gr-loescher 58,92
+Stativ;GR;zwischen Schlauchfach und Regal;schwarz, Fachschild „Stativ“;gr-stativ 44,75
 Reserve-Pressluftflaschensatz;MR;Sitzkiste;2 gelbe Flaschen, Fachschild „Reserveflasche“;mr-sitzkiste 55,66
 Not-Rettungsgeräte-Set;MR;Sitzkiste;Fachschild „Notrettungsset“, oranger Beutel;mr-sitzkiste 28,42
 Rettungsleine 30 m mit Beutel;MR;Sitzkiste;Fachschild „Rettungsleine“;mr-sitzkiste 47,81
@@ -318,7 +327,6 @@ Handsäge;HECK;Alu-Lade über der Pumpe;Fachschild „Bogensäge“;heck-mitte 8
 Straßenbesen;HECK;Alu-Lade über der Pumpe;Fachschild „Straßenbesen“;heck-mitte 84,42
 Schlauchhalter;HECK;links unter der Alu-Lade;graue Box, Fachschild „Schlauchhalter“;heck-schlauchhalter 33,64 | heck-mitte 12,63
 Leinensatz für Saugschlauchleitung;HECK;rechts unter der Alu-Lade;oranger Beutel, Fachschild „Saugerleinen“;heck-saugerleinen 64,52 | heck-mitte 84,59
-Kabeltrommel 400V;HECK;rechts unten, hinter dem Saugkopf;rot;heck-rechts 24,74
 Kupplungsschlüssel ABC;HECK;rechts, Mitte;Fachschild „Kupplungsschl. ABC“;heck-rechts 52,48
 Übergangsstück A-B;HECK;rechts unten;blau, Fachschild „Übergangsst. A-B“;heck-rechts 46,69
 Übergangsstück B-C;HECK;rechts unten;Fachschild „Übergangsst. B-C“;heck-rechts 63,66
@@ -340,6 +348,11 @@ const PHOTOS=[
  {src:'img/gl-kanister.jpg',room:'GL',fach:'Pumpenbereich unten: Schaummittelkanister, Hohlstrahlrohr C',noquiz:true},
  {src:'img/gl-armaturen-nah.jpg',room:'GL',fach:'Armaturenfach: Standrohr, Kupplungsschlüssel, Übergangsstück A-B',noquiz:true},
  {src:'img/gl-regal-oben.jpg',room:'GL',fach:'Schwenkregal oben: Stützkrümmer, Kanister, Löscheimer, Winde',noquiz:true},
+ {src:'img/gr-stromerzeuger.jpg',room:'GR',fach:'Beifahrerseite hinten: Stromerzeuger, Kabeltrommel 400 V, B-Schläuche'},
+ {src:'img/gr-regal.jpg',room:'GR',fach:'Beifahrerseite Regal: Kabeltrommel 230 V, Fluter, Werkzeugtrage'},
+ {src:'img/gr-loescher.jpg',room:'GR',fach:'Beifahrerseite Löscherfach: Löscher, Tauchpumpe'},
+ {src:'img/gr-stativ.jpg',room:'GR',fach:'Beifahrerseite: Stativ neben dem Regal'},
+ {src:'img/gr-kuebelspritze.jpg',room:'GR',fach:'Beifahrerseite: Kübelspritze 15\u00a0l',noquiz:true},
  {src:'img/mr-sitzkiste.jpg',room:'MR',fach:'Sitzkiste im Mannschaftsraum'},
  {src:'img/heck-gesamt.jpg',room:'HECK',fach:'Heck offen: Pumpe, Alu-Lade, Saugschläuche'},
  {src:'img/heck-links.jpg',room:'HECK',fach:'Heck links: C-Schläuche, Strahlrohre, Sammelstück, Verteiler'},
@@ -551,7 +564,7 @@ function vStart(){
    ${r+f?`<button class="btn ghostbtn" id="rs">Statistik zurücksetzen</button>`:''}
   </div>
   <div class="panel"><h3>Unser Fahrzeug</h3>
-   <p class="small muted" style="margin:0 0 10px">LF · Aufbau Rosenbauer · Betriebsfeuerwehr voestalpine GmbH &amp; Co&nbsp;KG&nbsp;+&nbsp;GF Traisen · <b>Stand:</b> Fahrerseite, Heck und Mannschaftsraum – Beifahrerseite und Dach folgen</p>
+   <p class="small muted" style="margin:0 0 10px">LF · Aufbau Rosenbauer · Betriebsfeuerwehr voestalpine GmbH &amp; Co&nbsp;KG&nbsp;+&nbsp;GF Traisen · <b>Stand:</b> Fahrerseite, Beifahrerseite, Heck und Mannschaftsraum – Dach folgt</p>
    <div class="photos">${VEHICLE_PHOTOS.map(p=>`<figure><img src="${p.src}" alt="${esc(p.cap)}" loading="lazy"><figcaption>${esc(p.cap)}</figcaption></figure>`).join('')}</div></div>`;
   app.querySelectorAll('.photos img').forEach(img=>img.onclick=()=>openLight(img.src));
   app.querySelector('#seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;ROUND=+b.dataset.n;vStart()};
