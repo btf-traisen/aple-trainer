@@ -1,7 +1,7 @@
 # APLE-Trainer · BTF Traisen
 
 Lern-Website für die **Ausbildungsprüfung Löscheinsatz (APLE, NÖ)**. Startseite mit Auswahl der Feuerwehr + Zugangscode, danach sieht man nur den Trainer und die Downloads der eigenen Feuerwehr.
-Online über **GitHub Pages**: https://l33tjt1337.github.io/aple-trainer/
+Repo: `btf-traisen/aple-trainer` (GitHub-Organisation, früher unter l33tjt1337). Online über **GitHub Pages** – Adresse in den Repo-Einstellungen unter Pages prüfen (vermutlich https://btf-traisen.github.io/aple-trainer/).
 
 ## Für Claude
 - Mit dem Nutzer **auf Deutsch** sprechen, einfach erklären. Er ist kein Programmierer.
@@ -37,6 +37,8 @@ Online über **GitHub Pages**: https://l33tjt1337.github.io/aple-trainer/
 ## Lernstand an Ausbilder
 - `js/lernstand.js` (in beiden Trainern eingebunden): Name ist Pflicht (`localStorage` `aple_name`; ohne Namen zeigt der Trainer nur die Namensabfrage, alle Ansichten gesperrt), nach jeder Runde POST an ein Google Formular (Antworten nur für den Besitzer sichtbar).
 - Formular-Adresse + `entry.`-Nummern oben in `FORM` eintragen. Solange `FORM.url` leer ist, wird weder gefragt noch geschickt.
+- Formular (Fragen: Name, Fahrzeug, Modus, Runde, Gekonnt, Richtig) und Antwort-Tabelle „btf-traisen/aple-trainer/lernstand“ liegen im privaten Google Drive des Nutzers, Ordner „btf-traisen/aple-trainer“. Seit 11.12.2026 aktiv.
+- Neue Feuerwehr: bekommt dieselbe `js/lernstand.js` mit; das Feld „Fahrzeug“ unterscheidet die Trainer. Eigene Tabelle nur, wenn gewünscht.
 
 ## Wichtig
 - Anmeldung: `sessionStorage` `btf_feuerwehr` – gilt nur, solange Tab/App offen ist; bei jedem Öffnen Feuerwehr + Code neu eingeben (so gewünscht).
