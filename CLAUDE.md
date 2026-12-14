@@ -1,7 +1,7 @@
 # APLE-Trainer · BTF Traisen
 
 Lern-Website für die **Ausbildungsprüfung Löscheinsatz (APLE, NÖ)**. Startseite mit Auswahl der Feuerwehr + Zugangscode, danach sieht man nur den Trainer und die Downloads der eigenen Feuerwehr.
-Repo: `btf-traisen/aple-trainer` (GitHub-Organisation, früher unter l33tjt1337). Online über **GitHub Pages** – Adresse in den Repo-Einstellungen unter Pages prüfen (vermutlich https://btf-traisen.github.io/aple-trainer/).
+Repo: `btf-traisen/aple-trainer` (GitHub-Organisation, früher unter l33tjt1337). Online über **GitHub Pages**: https://btf-traisen.github.io/aple-trainer/ (vom Nutzer bestätigt 14.12.2026).
 
 ## Für Claude
 - Mit dem Nutzer **auf Deutsch** sprechen, einfach erklären. Er ist kein Programmierer.
